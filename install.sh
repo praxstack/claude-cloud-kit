@@ -16,6 +16,9 @@ SECONDS=0
 
 mkdir -p "$kit" "$claude/skills" || exit 1
 touch "$owned"
+# Two runs at once would mix up each other's files, so the second waits.
+exec 9>"$kit/lock"
+flock -w 120 9 || exit 1
 
 problem() {
   problems+=("$1")
