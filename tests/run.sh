@@ -1,0 +1,107 @@
+#!/bin/bash
+# Checks the kit's files, then runs the real loader against throwaway home folders.
+# Installs no packages and leaves your own ~/.claude alone.
+set -uo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+export KIT_SKIP_TOOLS=1
+failed=0
+
+check() { # check "what should be true" command...
+  local what="$1"
+  shift
+  if "$@" >/dev/null 2>&1; then echo "ok    $what"; else
+    echo "FAIL  $what"
+    failed=1
+  fi
+}
+# shellcheck disable=SC2317 # called through check
+lacks() { ! grep -q "$@"; }
+# shellcheck disable=SC2317
+gone() { [ ! -e "$1" ]; }
+
+# The loader waits between retries. Skip the waiting here.
+mkdir "$tmp/bin" && printf '#!/bin/sh\n' >"$tmp/bin/sleep" && chmod +x "$tmp/bin/sleep"
+export PATH="$tmp/bin:$PATH"
+
+# A git copy of the working tree, so uncommitted changes are tested too.
+repo="$tmp/repo"
+mkdir "$repo"
+(cd "$root" && tar cf - --exclude=.git .) | tar xf - -C "$repo"
+commit() { git -C "$repo" add -A && git -C "$repo" -c user.name=t -c user.email=t@example.com commit -qm "$1"; }
+git -C "$repo" init -q -b main && commit start
+
+load() { HOME="$1" KIT_REPO="${2:-file://$repo}" KIT_REF=main bash "$root/loader.sh" >"$tmp/out" 2>&1; }
+new_home() {
+  home="$tmp/$1"
+  claude="$home/.claude"
+  mkdir -p "$claude"
+}
+blocks() { grep -c 'cloud-kit:start' "$claude/CLAUDE.md"; }
+
+echo "# Files"
+check "loader fits the 100-line limit for proposing it from a session" [ "$(wc -l <"$root/loader.sh")" -le 100 ]
+check "loader lines are at most 200 bytes" [ "$(LC_ALL=C awk '{print length}' "$root/loader.sh" | sort -n | tail -1)" -le 200 ]
+check "shared rules stay under 80 lines" [ "$(wc -l <"$root/rules/shared.md")" -le 80 ]
+check "at most 10 skills" [ "$(find "$root/skills" -name SKILL.md | wc -l)" -le 10 ]
+for file in "$root"/skills/*/SKILL.md; do
+  name="$(basename "$(dirname "$file")")"
+  description="$(sed -n 's/^description: //p' "$file" | head -1)"
+  check "$name: first line opens the front matter" [ "$(head -1 "$file")" = --- ]
+  check "$name: name matches its folder" [ "$(sed -n 's/^name: //p' "$file" | head -1)" = "$name" ]
+  check "$name: description is 1 to 250 characters" [ "${#description}" -ge 1 -a "${#description}" -le 250 ]
+done
+
+echo "# First run"
+new_home first
+echo "my own rule" >"$claude/CLAUDE.md"
+check "exits 0" load "$home"
+check "rules are installed" grep -q "Shared working rules" "$claude/CLAUDE.md"
+check "existing CLAUDE.md text is kept" grep -qx "my own rule" "$claude/CLAUDE.md"
+check "every skill is installed" [ "$(find "$claude/skills" -name SKILL.md | wc -l)" -eq "$(find "$root/skills" -name SKILL.md | wc -l)" ]
+check "report shows no problems" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+
+echo "# Second run"
+cp "$claude/CLAUDE.md" "$tmp/before"
+check "exits 0" load "$home"
+check "CLAUDE.md is unchanged" cmp "$tmp/before" "$claude/CLAUDE.md"
+check "still no problems" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+
+echo "# Kit changes"
+git -C "$repo" rm -rq skills/handoff
+echo "- A new rule" >>"$repo/rules/shared.md"
+commit change
+load "$home"
+check "new rule arrives" grep -qx -- "- A new rule" "$claude/CLAUDE.md"
+check "there is still one block of rules" [ "$(blocks)" -eq 1 ]
+check "removed skill goes away" gone "$claude/skills/handoff"
+
+echo "# Someone else's skill has the same name"
+new_home clash
+mkdir -p "$claude/skills/prove-it" && echo mine >"$claude/skills/prove-it/SKILL.md"
+check "exits 0" load "$home"
+check "their skill is untouched" grep -qx mine "$claude/skills/prove-it/SKILL.md"
+check "the session is told" grep -q "Skipped skill prove-it" "$claude/CLAUDE.md"
+load "$home"
+check "their skill survives a second run" grep -qx mine "$claude/skills/prove-it/SKILL.md"
+
+echo "# Damaged markers"
+new_home damaged
+printf '<!-- cloud-kit:start -->\nkeep me\n' >"$claude/CLAUDE.md"
+check "exits 0" load "$home"
+check "CLAUDE.md is left alone" [ "$(cat "$claude/CLAUDE.md")" = $'<!-- cloud-kit:start -->\nkeep me' ]
+check "report says so" grep -q "markers are damaged" "$claude/cloud-kit/report.md"
+
+echo "# Kit can't be fetched"
+new_home offline
+check "exits 0" load "$home" "file://$tmp/nowhere"
+check "the session is told" grep -q "did not load" "$claude/CLAUDE.md"
+load "$home"
+check "a later good run replaces the note" lacks "did not load" "$claude/CLAUDE.md"
+load "$home" "file://$tmp/nowhere"
+check "a later failed run keeps the working rules" grep -q "Shared working rules" "$claude/CLAUDE.md"
+
+echo
+if [ "$failed" = 0 ]; then echo "All checks passed."; else echo "Some checks failed."; fi
+exit "$failed"
