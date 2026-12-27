@@ -29,6 +29,8 @@ The environment's network access must allow `github.com`. The default **Limited*
 | [`skills/prove-it`](skills/prove-it/SKILL.md) | Check that work really works before calling it done |
 | [`skills/contribute`](skills/contribute/SKILL.md) | Be a good contributor to projects you don't own |
 | [`skills/kit-doctor`](skills/kit-doctor/SKILL.md) | Check, repair or update this setup |
+| [`skills/ui-craft`](skills/ui-craft/SKILL.md) | Pick the right design, motion or review skill for interface work |
+| [`skills/eng-craft`](skills/eng-craft/SKILL.md) | Pick the right engineering skill from pstack, tstack, Matt Pocock and Superpowers |
 | [`skills/sources.txt`](skills/sources.txt) | Skills from other public repositories, each pinned to an exact commit |
 | [`skills/shelf.txt`](skills/shelf.txt) | More of the same, installed but not listed. A listed skill points to them, so they take no room in the skill list. |
 | [`tools/apt.txt`](tools/apt.txt) | Ubuntu packages that cloud sessions don't already have |
