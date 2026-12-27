@@ -60,6 +60,7 @@ done
 mapfile -t sources < <(grep -hv '^#' "$root/skills/sources.txt" "$root/skills/shelf.txt")
 for line in "${sources[@]}"; do
   check "source is well formed: $line" grep -qxE '[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+ +[0-9a-f]{40} +[A-Za-z0-9_./-]+( +[a-z0-9-]+)?' <<<"$line"
+  check "its repository is named in the loader: ${line%% *}" grep -qiE "github.com/${line%% *}( |$)" "$root/loader.sh"
   check "source stays inside its repository: $line" lacks -F '..' <<<"$line"
 done
 
@@ -126,20 +127,23 @@ echo polish >"$other/pack/polish/SKILL.md"
 echo script >"$other/pack/polish/scripts/run.sh"
 echo root >"$other/SKILL.md"
 echo terms >"$other/LICENSE"
+mkdir -p "$other/bundle/skills/nested" && echo nested >"$other/bundle/skills/nested/SKILL.md"
+echo "bundle terms" >"$other/bundle/LICENSE"
 git -C "$other" init -q && git -C "$other" config uploadpack.allowFilter true
 git -C "$other" add -A && git -C "$other" -c user.name=t -c user.email=t@example.com commit -qm one
 pin="$(git -C "$other" rev-parse HEAD)"
 printf '# note\nsomeone/things %s pack/polish\nsomeone/things %s . whole\n' "$pin" "$pin" >"$repo/skills/sources.txt"
-printf 'someone/things %s pack/polish\nsomeone/things %s pack/polish prove-it\n' "$pin" "$pin" >"$repo/skills/shelf.txt"
+printf 'someone/things %s pack/polish\nsomeone/things %s pack/polish prove-it\nsomeone/things %s bundle/skills/nested\n' "$pin" "$pin" "$pin" >"$repo/skills/shelf.txt"
 commit sources
 load "$home"
 check "a skill in a subfolder is installed whole" grep -qx script "$claude/skills/polish/scripts/run.sh"
 check "a skill at the root gets the name it was given" grep -qx root "$claude/skills/whole/SKILL.md"
 check "git data is not copied" gone "$claude/skills/whole/.git"
 check "the repository's license comes along" grep -qx terms "$claude/skills/polish/LICENSE"
+check "the nearest license wins" grep -qx "bundle terms" "$claude/cloud-kit/shelf/nested/LICENSE"
 check "shelf skills are installed" grep -qx polish "$claude/cloud-kit/shelf/polish/SKILL.md"
 check "a shelf skill can share a listed skill's name" grep -q "name: prove-it" "$claude/skills/prove-it/SKILL.md"
-check "report lists the shelf" grep -qx -- "- Shelf: polish prove-it" "$claude/cloud-kit/report.md"
+check "report lists the shelf" grep -qx -- "- Shelf: polish prove-it nested" "$claude/cloud-kit/report.md"
 check "report shows no problems" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
 echo two >"$other/pack/polish/SKILL.md" && git -C "$other" -c user.name=t -c user.email=t@example.com commit -qam two
 load "$home"

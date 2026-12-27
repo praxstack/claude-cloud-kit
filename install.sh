@@ -56,14 +56,29 @@ list_sources() {
 
 source_dir() { echo "$kit/sources/${1/\//--}@$2"; } # source_dir repo commit
 
+# Prints the sparse-checkout patterns for one repository: the skill folders the
+# kit uses, and the license files in the folders above them.
+source_patterns() { # source_patterns repo commit
+  local repo commit path name
+  while read -r repo commit path name; do
+    [ "$repo@$commit" = "$1@$2" ] || continue
+    if [ "$path" = . ]; then echo '/*'; else echo "/$path/"; fi
+    while [[ "$path" == */* ]]; do
+      path="${path%/*}"
+      printf '/%s/LICEN[CS]E*\n/%s/COPYING*\n' "$path" "$path"
+    done
+    printf '/LICEN[CS]E*\n/COPYING*\n'
+  done < <(list_sources "$listed" "$shelf")
+}
+
 # Downloads one repository at one commit, with only the folders the kit uses.
 fetch_source() {
   local repo="$1" commit="$2" dir paths
   dir="$(source_dir "$repo" "$commit")"
-  mapfile -t paths < <(list_sources "$listed" "$shelf" | awk -v r="$repo" -v c="$commit" '$1==r && $2==c {print $3 == "." ? "/*" : "/" $3 "/"}')
+  mapfile -t paths < <(source_patterns "$repo" "$commit" | sort -u)
   git init -q "$dir.new" &&
     git -C "$dir.new" remote add origin "${KIT_SOURCES_URL:-https://github.com}/$repo" &&
-    git -C "$dir.new" sparse-checkout set --no-cone '/LICEN[CS]E*' '/COPYING*' "${paths[@]}" &&
+    git -C "$dir.new" sparse-checkout set --no-cone "${paths[@]}" &&
     timeout -k 5 45 git -C "$dir.new" fetch -q --depth 1 --filter=blob:none origin "$commit" &&
     timeout -k 5 45 git -C "$dir.new" checkout -q FETCH_HEAD &&
     mv "$dir.new" "$dir"
@@ -89,12 +104,17 @@ copy_skill() { # copy_skill folder target
 }
 
 copy_outside_skill() { # copy_outside_skill repo commit path target
-  local root
+  local root folder="$3" licenses
   root="$(source_dir "$1" "$2")"
   copy_skill "$root/$3" "$4" || return 1
-  # Most licenses must travel with the work. Bring the repository's if the skill has none.
-  compgen -G "$4/LICEN[CS]E*" >/dev/null || compgen -G "$4/COPYING*" >/dev/null ||
-    find "$root" -maxdepth 1 -type f \( -name 'LICEN[CS]E*' -o -name 'COPYING*' \) -exec cp {} "$4/" \;
+  # Most licenses must travel with the work. If the skill has none, bring the nearest one above it.
+  while true; do
+    mapfile -t licenses < <(find "$root/$folder" -maxdepth 1 -type f \( -name 'LICEN[CS]E*' -o -name 'COPYING*' \))
+    [ "${#licenses[@]}" -gt 0 ] && break
+    [ "$folder" = . ] && return
+    if [[ "$folder" == */* ]]; then folder="${folder%/*}"; else folder=.; fi
+  done
+  [ "$folder" = "$3" ] || cp "${licenses[@]}" "$4/"
 }
 
 install_skill() { # install_skill name copy-command...

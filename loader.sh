@@ -5,22 +5,43 @@
 # To pin an environment, set KIT_REF to a tag. To test a change, set it to a branch.
 #
 # Public repositories
-#   This kit, the only one the loader fetches:
+#   This kit:
 #     https://github.com/praxstack/claude-cloud-kit
-#   Other skill and tool sources, listed for reference and not installed:
+#   Skills the kit installs come from these, each at a fixed commit:
+#     https://github.com/abdiraimov-otabek/dashboard-design-skill
+#     https://github.com/addyosmani/web-quality-skills
+#     https://github.com/agshinrajabov/no-slop-design
+#     https://github.com/anthropics/skills
+#     https://github.com/CloudAI-X/threejs-skills
+#     https://github.com/Dionisselami/thinkui-anti-slop
+#     https://github.com/emilkowalski/skills
+#     https://github.com/flohoeller/affectui
+#     https://github.com/greensock/gsap-skills
+#     https://github.com/heydamir/unslop
+#     https://github.com/heygen-com/hyperframes
+#     https://github.com/jakubkrehel/skills
+#     https://github.com/Leonxlnx/taste-skill-classics
+#     https://github.com/LeoStehlik/no-slop-ui
+#     https://github.com/LottieFiles/motion-design-skill
+#     https://github.com/mattpocock/skills
+#     https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+#     https://github.com/Nutlope/hallmark
+#     https://github.com/obra/superpowers
+#     https://github.com/pbakaus/impeccable
+#     https://github.com/prathameshagrawal/design-anti-slop
+#     https://github.com/praxstack/cursor-plugins
+#     https://github.com/shadcn-ui/ui
+#     https://github.com/t3dotgg/tstack
+#     https://github.com/vercel-labs/agent-browser
+#     https://github.com/vercel-labs/agent-skills
+#   Other sources, listed for reference and not installed:
 #     https://github.com/praxstack/skills-and-personas
-#     https://github.com/praxstack/cursor-plugins (pstack)
 #     https://github.com/praxstack/ledger-atlas (scripts/cloud-skill-setup.sh, installs many of these)
 #     https://github.com/garrytan/gstack
-#     https://github.com/t3dotgg/tstack
-#     https://github.com/obra/superpowers
-#     https://github.com/mattpocock/skills
-#     https://github.com/anthropics/skills
 #     https://github.com/vercel-labs/skills
 #     https://github.com/Fission-AI/OpenSpec
 #     https://github.com/github/spec-kit
 #     https://github.com/Graphify-Labs/graphify
-#     https://github.com/heygen-com/hyperframes
 #     https://github.com/uizze/uizze
 #     https://github.com/upstash/context7
 #     https://github.com/microsoft/playwright-cli
