@@ -1,0 +1,3 @@
+# gstack builds its own programs, so it can't be copied like the skills in ../skills/shelf.txt.
+# One line: owner/repo  full-commit. With no line, gstack isn't installed.
+# Its skills go to ~/.claude/cloud-kit/gstack/skills, off the skill list. It takes about 750 MB.

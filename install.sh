@@ -55,6 +55,31 @@ install_tools() {
     problem "Could not install: ${missing[*]} (see $kit/apt.log)"
 }
 
+# Runs gstack's own setup, with its skills kept off the skill list and no hooks.
+install_gstack() {
+  local repo="" commit="" dir="$kit/gstack" config="$kit/gstack/src/bin/gstack-config"
+  read -r repo commit < <(grep -v '^#' "$src/tools/gstack.txt")
+  if [ -z "$repo" ] || [ "${KIT_GSTACK:-}" = 0 ]; then
+    rm -rf "$dir"
+    return 0
+  fi
+  [ "$(cat "$dir/commit" 2>/dev/null)" = "$commit" ] && return
+  rm -f "$dir/commit"
+  # Its setup hangs in a partial clone, so this one is complete.
+  git init -q "$dir/src" &&
+    timeout -k 5 45 git -C "$dir/src" fetch -q --depth 1 "${KIT_SOURCES_URL:-https://github.com}/$repo" "$commit" &&
+    git -C "$dir/src" checkout -qf FETCH_HEAD || return 1
+  # Turn usage counts off before anything runs, unless someone already chose.
+  if [ ! -e "$HOME/.gstack/config.yaml" ]; then
+    "$config" set telemetry off && "$config" set update_check false || return 1
+  fi
+  CI=1 PATH="$PATH:$HOME/.bun/bin" timeout -k 5 90 "$dir/src/setup" --host claude --prefix --pack full -q \
+    --no-team --no-browser --no-plan-tune-hooks --no-timeline-stop-hook --no-destructive-guard \
+    --no-skill-routing --no-skill-contracts --no-ceo-review-gate --no-harness-auto \
+    --claude-install-root "$dir/skills" </dev/null || return 1
+  echo "$commit" >"$dir/commit"
+}
+
 # Prints "repo commit path name" for each line of the given lists.
 list_sources() {
   local repo commit path name
@@ -215,18 +240,23 @@ write_report() {
     echo "- Rules: $claude/CLAUDE.md"
     echo "- Skills: ${installed[*]:-none}"
     echo "- Shelf: ${shelved[*]:-none}"
+    echo "- gstack: $(cat "$kit/gstack/commit" 2>/dev/null || echo none)"
     echo "- Problems: ${#problems[@]}"
     [ "${#problems[@]}" -gt 0 ] && printf -- '  - %s\n' "${problems[@]}"
   } >"$kit/report.md"
 }
 
 fetch_sources &
+# Closing 9 keeps anything gstack leaves running from holding the lock.
+install_gstack >"$kit/gstack.log" 2>&1 9>&- &
+gstack_job=$!
 if [ "${KIT_SKIP_TOOLS:-}" != 1 ]; then
   install_npm_tools &
   npm_job=$!
   install_tools
   wait "$npm_job" || problem "Could not install the npm packages (see $kit/npm.log)"
 fi
+wait "$gstack_job" || problem "Could not install gstack (see $kit/gstack.log)"
 wait
 install_skills
 install_shelf

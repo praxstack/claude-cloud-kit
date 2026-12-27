@@ -32,6 +32,7 @@ mkdir "$repo"
 (cd "$root" && tar cf - --exclude=.git .) | tar xf - -C "$repo"
 : >"$repo/skills/sources.txt"
 : >"$repo/skills/shelf.txt"
+: >"$repo/tools/gstack.txt"
 export KIT_SOURCES_URL="file://$tmp"
 commit() { git -C "$repo" add -A && git -C "$repo" -c user.name=t -c user.email=t@example.com commit -qm "$1"; }
 git -C "$repo" init -q -b main && commit start
@@ -58,6 +59,8 @@ for file in "$root"/skills/*/SKILL.md; do
 done
 
 mapfile -t sources < <(grep -hv '^#' "$root/skills/sources.txt" "$root/skills/shelf.txt")
+check "gstack is one pinned repository, or none" lacks -vxE '#.*|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+ +[0-9a-f]{40}' "$root/tools/gstack.txt"
+check "gstack has at most one line" [ "$(grep -cv '^#' "$root/tools/gstack.txt")" -le 1 ]
 for line in "${sources[@]}"; do
   check "source is well formed: $line" grep -qxE '[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+ +[0-9a-f]{40} +[A-Za-z0-9_./-]+( +[a-z0-9-]+)?' <<<"$line"
   check "its repository is named in the loader: ${line%% *}" grep -qiE "github.com/${line%% *}( |$)" "$root/loader.sh"
@@ -163,6 +166,35 @@ check "the next run recovers" grep -qx -- "- Problems: 0" "$claude/cloud-kit/rep
 load "$home"
 check "a dropped source is removed" gone "$claude/skills/polish"
 check "a dropped shelf skill is removed" gone "$claude/cloud-kit/shelf/polish"
+
+echo "# gstack"
+new_home gstack
+stack="$tmp/someone/stack"
+mkdir -p "$stack/bin"
+# shellcheck disable=SC2016 # expands in the stubs, not here
+printf '#!/bin/sh\nmkdir -p "$HOME/.gstack"\necho "$2: $3" >>"$HOME/.gstack/config.yaml"\n' >"$stack/bin/gstack-config"
+# shellcheck disable=SC2016
+printf '#!/bin/sh\ngrep -q "telemetry: off" "$HOME/.gstack/config.yaml" || exit 1\nfor last; do :; done\nmkdir -p "$last/gstack-review"\necho run >>"$HOME/runs"\n' >"$stack/setup"
+chmod +x "$stack/setup" "$stack/bin/gstack-config"
+git -C "$stack" init -q && git -C "$stack" add -A && git -C "$stack" -c user.name=t -c user.email=t@example.com commit -qm one
+stack_pin="$(git -C "$stack" rev-parse HEAD)"
+echo "someone/stack $stack_pin" >"$repo/tools/gstack.txt" && commit gstack
+KIT_GSTACK=0 load "$home"
+check "KIT_GSTACK=0 leaves it out" gone "$claude/cloud-kit/gstack"
+check "and that is not a problem" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+load "$home"
+check "it installs, with usage counts off first" grep -qx -- "- gstack: $stack_pin" "$claude/cloud-kit/report.md"
+check "its skills stay off the skill list" gone "$claude/skills/gstack-review"
+check "its skills are in the kit's folder" [ -d "$claude/cloud-kit/gstack/skills/gstack-review" ]
+load "$home"
+check "the same version is not built twice" [ "$(wc -l <"$home/runs")" -eq 1 ]
+echo "someone/stack ${stack_pin//[0-9]/0}" >"$repo/tools/gstack.txt" && commit "bad pin"
+load "$home"
+check "the session is told when it fails" grep -q "Could not install gstack" "$claude/CLAUDE.md"
+check "the rest still installs" [ -f "$claude/skills/prove-it/SKILL.md" ]
+: >"$repo/tools/gstack.txt" && commit "drop gstack"
+load "$home"
+check "a dropped gstack is removed" gone "$claude/cloud-kit/gstack"
 
 echo "# Pasted above another setup script"
 new_home stacked
