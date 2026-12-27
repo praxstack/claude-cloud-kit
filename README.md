@@ -31,7 +31,7 @@ The environment's network access must allow `github.com` and `raw.githubusercont
 |---|---|
 | [`rules/shared.md`](rules/shared.md) | How to work: a high bar, teamwork, helping the community, safety, plain reporting. Every session reads it at the start. |
 | [`skills/coordinate`](skills/coordinate/SKILL.md) | Split work across people or sessions without collisions |
-| [`skills/handoff`](skills/handoff/SKILL.md) | Pass work on, or pick it up, without a meeting |
+| [`skills/handover`](skills/handover/SKILL.md) | Pass work on, or pick it up, without a meeting |
 | [`skills/prove-it`](skills/prove-it/SKILL.md) | Check that work really works before calling it done |
 | [`skills/contribute`](skills/contribute/SKILL.md) | Be a good contributor to projects you don't own |
 | [`skills/kit-doctor`](skills/kit-doctor/SKILL.md) | Check, repair or update this setup |
