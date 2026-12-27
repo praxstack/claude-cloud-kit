@@ -60,7 +60,7 @@ done
 
 # An environment's own setup script may install the same packs. A kit skill with
 # the same name would take the place of the pack's.
-mapfile -t pack_names < <(awk '!/^#/ && NF {n = $4; if (n == "") {n = $3; sub(".*/", "", n)} print n}' "$root/skills/shelf.txt")
+mapfile -t pack_names < <(awk '!/^#/ && NF {n = $4; if (n == "") {n = $3 == "." ? $1 : $3; sub(".*/", "", n)} print n}' "$root/skills/shelf.txt")
 for file in "$root"/skills/*/SKILL.md; do
   name="$(basename "$(dirname "$file")")"
   check "$name: no pack has a skill with this name" lacks -xF "$name" <(printf '%s\n' "${pack_names[@]}")
