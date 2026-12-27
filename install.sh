@@ -28,6 +28,19 @@ problem() {
   echo "[cloud-kit] $1" >&2
 }
 
+install_npm_tools() {
+  local missing=() name root
+  command -v npm >/dev/null || { echo "npm is not installed" >"$kit/npm.log"; return 1; }
+  root="$(npm root -g)"
+  while read -r name; do
+    [[ -z "$name" || "$name" == \#* ]] && continue
+    # Any version counts: another setup step may need the one it installed.
+    [ -e "$root/${name%@*}/package.json" ] || missing+=("$name")
+  done <"$src/tools/npm.txt"
+  [ "${#missing[@]}" -eq 0 ] && return
+  timeout -k 5 90 npm install -g --ignore-scripts --no-audit --no-fund "${missing[@]}" >"$kit/npm.log" 2>&1
+}
+
 install_tools() {
   local missing=() name
   while read -r name; do
@@ -208,7 +221,12 @@ write_report() {
 }
 
 fetch_sources &
-[ "${KIT_SKIP_TOOLS:-}" = 1 ] || install_tools
+if [ "${KIT_SKIP_TOOLS:-}" != 1 ]; then
+  install_npm_tools &
+  npm_job=$!
+  install_tools
+  wait "$npm_job" || problem "Could not install the npm packages (see $kit/npm.log)"
+fi
 wait
 install_skills
 install_shelf

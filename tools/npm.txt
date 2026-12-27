@@ -1,0 +1,2 @@
+# npm packages to install globally, one per line, as name@exact-version. Install scripts don't run.
+puppeteer-core@26.3.0
