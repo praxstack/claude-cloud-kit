@@ -10,12 +10,18 @@ kit="$claude/cloud-kit"
 owned="$kit/skills.txt" # names of the skills this script installed
 start_mark='<!-- cloud-kit:start -->'
 end_mark='<!-- cloud-kit:end -->'
+listed="$src/skills/sources.txt"
+shelf="$src/skills/shelf.txt"
 problems=()
 installed=()
+shelved=()
 SECONDS=0
 
 mkdir -p "$kit" "$claude/skills" || exit 1
 touch "$owned"
+# Two runs at once would mix up each other's files, so the second waits.
+exec 9>"$kit/lock"
+flock -w 120 9 || exit 1
 
 problem() {
   problems+=("$1")
@@ -36,26 +42,132 @@ install_tools() {
     problem "Could not install: ${missing[*]} (see $kit/apt.log)"
 }
 
-install_skills() {
-  local dir name target
-  for dir in "$src"/skills/*/; do
-    name="$(basename "$dir")"
-    target="$claude/skills/$name"
-    if [ -e "$target" ] && ! grep -qxF "$name" "$owned"; then
-      problem "Skipped skill $name: $target exists and is not from this kit"
-      continue
+# Prints "repo commit path name" for each line of the given lists.
+list_sources() {
+  local repo commit path name
+  while read -r repo commit path name; do
+    [[ -z "$repo" || "$repo" == \#* ]] && continue
+    if [ -z "$name" ]; then
+      if [ "$path" = . ]; then name="${repo##*/}"; else name="${path##*/}"; fi
     fi
-    if rm -rf "$target" && cp -R "${dir%/}" "$target"; then
-      installed+=("$name")
-    else
-      problem "Could not copy skill $name"
-    fi
+    echo "$repo $commit $path $name"
+  done < <(cat "$@")
+}
+
+source_dir() { echo "$kit/sources/${1/\//--}@$2"; } # source_dir repo commit
+
+# Prints the sparse-checkout patterns for one repository: the skill folders the
+# kit uses, and the license files in the folders above them.
+source_patterns() { # source_patterns repo commit
+  local repo commit path name
+  while read -r repo commit path name; do
+    [ "$repo@$commit" = "$1@$2" ] || continue
+    if [ "$path" = . ]; then echo '/*'; else echo "/$path/"; fi
+    while [[ "$path" == */* ]]; do
+      path="${path%/*}"
+      printf '/%s/LICEN[CS]E*\n/%s/COPYING*\n' "$path" "$path"
+    done
+    printf '/LICEN[CS]E*\n/COPYING*\n'
+  done < <(list_sources "$listed" "$shelf")
+}
+
+# Downloads one repository at one commit, with only the folders the kit uses.
+fetch_source() {
+  local repo="$1" commit="$2" dir paths
+  dir="$(source_dir "$repo" "$commit")"
+  mapfile -t paths < <(source_patterns "$repo" "$commit" | sort -u)
+  git init -q "$dir.new" &&
+    git -C "$dir.new" remote add origin "${KIT_SOURCES_URL:-https://github.com}/$repo" &&
+    git -C "$dir.new" sparse-checkout set --no-cone "${paths[@]}" &&
+    timeout -k 5 45 git -C "$dir.new" fetch -q --depth 1 --filter=blob:none origin "$commit" &&
+    timeout -k 5 45 git -C "$dir.new" checkout -q FETCH_HEAD &&
+    mv "$dir.new" "$dir"
+}
+
+fetch_sources() {
+  local repo commit
+  rm -rf "$kit/sources"
+  mkdir -p "$kit/sources"
+  while read -r repo commit; do
+    fetch_source "$repo" "$commit" &
+  done < <(list_sources "$listed" "$shelf" | awk '{print $1, $2}' | sort -u)
+  wait
+}
+
+# Copies to one side first, so a failed copy never replaces a working skill.
+copy_skill() { # copy_skill folder target
+  local staged="$kit/skill.new" ok=1
+  rm -rf "$staged"
+  if [ -f "$1/SKILL.md" ] && cp -R "$1" "$staged" && rm -rf "$staged/.git" "$2" && mv "$staged" "$2"; then ok=0; fi
+  rm -rf "$staged"
+  return "$ok"
+}
+
+copy_outside_skill() { # copy_outside_skill repo commit path target
+  local root folder="$3" licenses
+  root="$(source_dir "$1" "$2")"
+  copy_skill "$root/$3" "$4" || return 1
+  # Most licenses must travel with the work. If the skill has none, bring the nearest one above it.
+  while true; do
+    mapfile -t licenses < <(find "$root/$folder" -maxdepth 1 -type f \( -name 'LICEN[CS]E*' -o -name 'COPYING*' \))
+    [ "${#licenses[@]}" -gt 0 ] && break
+    [ "$folder" = . ] && return
+    if [[ "$folder" == */* ]]; then folder="${folder%/*}"; else folder=.; fi
   done
+  [ "$folder" = "$3" ] || cp "${licenses[@]}" "$4/"
+}
+
+install_skill() { # install_skill name copy-command...
+  local name="$1" target="$claude/skills/$1"
+  shift
+  if [[ " ${wanted[*]} " == *" $name "* ]]; then
+    problem "Skipped a second skill named $name"
+    return
+  fi
+  wanted+=("$name")
+  if [ -e "$target" ] && ! grep -qxF "$name" "$owned"; then
+    problem "Skipped skill $name: $target exists and is not from this kit"
+    return
+  fi
+  if "$@" "$target"; then installed+=("$name"); else problem "Could not install skill $name"; fi
+  [ -e "$target" ] && keep+=("$name")
+}
+
+install_skills() {
+  local dir name repo commit path wanted=() keep=()
+  for dir in "$src"/skills/*/; do
+    install_skill "$(basename "$dir")" copy_skill "${dir%/}"
+  done
+  while read -r repo commit path name; do
+    install_skill "$name" copy_outside_skill "$repo" "$commit" "$path"
+  done < <(list_sources "$listed")
   # Remove skills an earlier run installed that the kit no longer has.
   while read -r name; do
-    [ -n "$name" ] && [ ! -d "$src/skills/$name" ] && rm -rf "${claude:?}/skills/$name"
+    [[ -z "$name" || " ${wanted[*]} " == *" $name "* ]] || rm -rf "${claude:?}/skills/$name"
   done <"$owned"
-  printf '%s\n' "${installed[@]}" >"$owned"
+  printf '%s\n' "${keep[@]}" >"$owned"
+}
+
+install_shelf() {
+  local dir name repo commit path wanted=()
+  mkdir -p "$kit/shelf"
+  while read -r repo commit path name; do
+    if [[ " ${wanted[*]} " == *" $name "* ]]; then
+      problem "Skipped a second shelf skill named $name"
+      continue
+    fi
+    wanted+=("$name")
+    if copy_outside_skill "$repo" "$commit" "$path" "$kit/shelf/$name"; then
+      shelved+=("$name")
+    else
+      problem "Could not install shelf skill $name"
+    fi
+  done < <(list_sources "$shelf")
+  # The shelf belongs to the kit, so anything else in it is left over.
+  for dir in "$kit"/shelf/*/; do
+    name="$(basename "$dir")"
+    [[ " ${wanted[*]} " == *" $name "* ]] || rm -rf "$dir"
+  done
 }
 
 install_rules() {
@@ -63,7 +175,8 @@ install_rules() {
   touch "$file"
   starts="$(grep -cxF -- "$start_mark" "$file")"
   ends="$(grep -cxF -- "$end_mark" "$file")"
-  if [ "$starts" != "$ends" ] || [ "$starts" -gt 1 ]; then
+  if [ "$starts" != "$ends" ] || [ "$starts" -gt 1 ] ||
+    { [ "$starts" = 1 ] && [ "$(grep -xF -e "$start_mark" -e "$end_mark" "$file" | head -1)" != "$start_mark" ]; }; then
     problem "Left $file alone: its cloud-kit markers are damaged"
     return
   fi
@@ -88,13 +201,18 @@ write_report() {
     echo "- Ran: $(date -u +%Y-%m-%dT%H:%M:%SZ), took ${SECONDS}s"
     echo "- Rules: $claude/CLAUDE.md"
     echo "- Skills: ${installed[*]:-none}"
+    echo "- Shelf: ${shelved[*]:-none}"
     echo "- Problems: ${#problems[@]}"
     [ "${#problems[@]}" -gt 0 ] && printf -- '  - %s\n' "${problems[@]}"
   } >"$kit/report.md"
 }
 
+fetch_sources &
 [ "${KIT_SKIP_TOOLS:-}" = 1 ] || install_tools
+wait
 install_skills
+install_shelf
+rm -rf "$kit/sources"
 install_rules
 write_report
 cat "$kit/report.md"

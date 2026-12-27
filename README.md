@@ -14,7 +14,7 @@ flowchart LR
 ## Set up an environment
 
 1. Open the environment at [claude.ai/code](https://claude.ai/code) and select **Setup script**.
-2. Paste all of [`loader.sh`](loader.sh) and save.
+2. Paste all of [`loader.sh`](loader.sh) and save. If there's already a script, paste the loader above it and keep both.
 3. Start a new session and ask: "Is the cloud kit set up?"
 
 The environment's network access must allow `github.com`. The default **Limited** level does.
@@ -29,6 +29,10 @@ The environment's network access must allow `github.com`. The default **Limited*
 | [`skills/prove-it`](skills/prove-it/SKILL.md) | Check that work really works before calling it done |
 | [`skills/contribute`](skills/contribute/SKILL.md) | Be a good contributor to projects you don't own |
 | [`skills/kit-doctor`](skills/kit-doctor/SKILL.md) | Check, repair or update this setup |
+| [`skills/ui-craft`](skills/ui-craft/SKILL.md) | Pick the right design, motion or review skill for interface work |
+| [`skills/eng-craft`](skills/eng-craft/SKILL.md) | Pick the right engineering skill from pstack, tstack, Matt Pocock and Superpowers |
+| [`skills/sources.txt`](skills/sources.txt) | Skills from other public repositories, each pinned to an exact commit |
+| [`skills/shelf.txt`](skills/shelf.txt) | More of the same, installed but not listed. A listed skill points to them, so they take no room in the skill list. |
 | [`tools/apt.txt`](tools/apt.txt) | Ubuntu packages that cloud sessions don't already have |
 
 ## How it behaves
@@ -41,7 +45,7 @@ The environment's network access must allow `github.com`. The default **Limited*
 
 Open a pull request. `bash tests/run.sh` checks the files and runs the real loader in throwaway folders.
 
-The loader follows `main`, and what it fetches runs as root in every environment. Review changes to `install.sh` and `tools/` with that in mind. To hold an environment at one version, set `KIT_REF` in its loader to a tag.
+The loader follows `main`, and what it fetches runs as root in every environment. Review changes to `install.sh`, `skills/sources.txt`, `skills/shelf.txt` and `tools/` with that in mind. To hold an environment at one version, set `KIT_REF` in its loader to a tag.
 
 Rules and skill descriptions take up room in every session, so the bar for adding one is high:
 

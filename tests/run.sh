@@ -26,9 +26,13 @@ mkdir "$tmp/bin" && printf '#!/bin/sh\n' >"$tmp/bin/sleep" && chmod +x "$tmp/bin
 export PATH="$tmp/bin:$PATH"
 
 # A git copy of the working tree, so uncommitted changes are tested too.
+# The kit's real outside skills are left out, so the tests need no network.
 repo="$tmp/repo"
 mkdir "$repo"
 (cd "$root" && tar cf - --exclude=.git .) | tar xf - -C "$repo"
+: >"$repo/skills/sources.txt"
+: >"$repo/skills/shelf.txt"
+export KIT_SOURCES_URL="file://$tmp"
 commit() { git -C "$repo" add -A && git -C "$repo" -c user.name=t -c user.email=t@example.com commit -qm "$1"; }
 git -C "$repo" init -q -b main && commit start
 
@@ -51,6 +55,13 @@ for file in "$root"/skills/*/SKILL.md; do
   check "$name: first line opens the front matter" [ "$(head -1 "$file")" = --- ]
   check "$name: name matches its folder" [ "$(sed -n 's/^name: //p' "$file" | head -1)" = "$name" ]
   check "$name: description is 1 to 250 characters" [ "${#description}" -ge 1 -a "${#description}" -le 250 ]
+done
+
+mapfile -t sources < <(grep -hv '^#' "$root/skills/sources.txt" "$root/skills/shelf.txt")
+for line in "${sources[@]}"; do
+  check "source is well formed: $line" grep -qxE '[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+ +[0-9a-f]{40} +[A-Za-z0-9_./-]+( +[a-z0-9-]+)?' <<<"$line"
+  check "its repository is named in the loader: ${line%% *}" grep -qiE "github.com/${line%% *}( |$)" "$root/loader.sh"
+  check "source stays inside its repository: $line" lacks -F '..' <<<"$line"
 done
 
 echo "# First run"
@@ -93,12 +104,79 @@ check "exits 0" load "$home"
 check "CLAUDE.md is left alone" [ "$(cat "$claude/CLAUDE.md")" = $'<!-- cloud-kit:start -->\nkeep me' ]
 check "report says so" grep -q "markers are damaged" "$claude/cloud-kit/report.md"
 
+new_home reversed
+printf '<!-- cloud-kit:end -->\n<!-- cloud-kit:start -->\nkeep me\n' >"$claude/CLAUDE.md"
+load "$home"
+check "markers in the wrong order are left alone too" grep -qx "keep me" "$claude/CLAUDE.md"
+
+echo "# A skill fails to copy"
+new_home copyfail
+# shellcheck disable=SC2016 # expands in the stub, not here
+printf '#!/bin/sh\nfor last; do :; done\nmkdir -p "$last"\nexit 1\n' >"$tmp/bin/cp" && chmod +x "$tmp/bin/cp"
+load "$home"
+rm "$tmp/bin/cp"
+check "the session is told" grep -q "Could not install skill" "$claude/CLAUDE.md"
+load "$home"
+check "the next run repairs it" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+
+echo "# Skills from other repositories"
+new_home outside
+other="$tmp/someone/things"
+mkdir -p "$other/pack/polish/scripts" "$other/unused"
+echo polish >"$other/pack/polish/SKILL.md"
+echo script >"$other/pack/polish/scripts/run.sh"
+echo root >"$other/SKILL.md"
+echo terms >"$other/LICENSE"
+mkdir -p "$other/bundle/skills/nested" && echo nested >"$other/bundle/skills/nested/SKILL.md"
+echo "bundle terms" >"$other/bundle/LICENSE"
+git -C "$other" init -q && git -C "$other" config uploadpack.allowFilter true
+git -C "$other" add -A && git -C "$other" -c user.name=t -c user.email=t@example.com commit -qm one
+pin="$(git -C "$other" rev-parse HEAD)"
+printf '# note\nsomeone/things %s pack/polish\nsomeone/things %s . whole\n' "$pin" "$pin" >"$repo/skills/sources.txt"
+printf 'someone/things %s pack/polish\nsomeone/things %s pack/polish prove-it\nsomeone/things %s bundle/skills/nested\n' "$pin" "$pin" "$pin" >"$repo/skills/shelf.txt"
+commit sources
+load "$home"
+check "a skill in a subfolder is installed whole" grep -qx script "$claude/skills/polish/scripts/run.sh"
+check "a skill at the root gets the name it was given" grep -qx root "$claude/skills/whole/SKILL.md"
+check "git data is not copied" gone "$claude/skills/whole/.git"
+check "the repository's license comes along" grep -qx terms "$claude/skills/polish/LICENSE"
+check "the nearest license wins" grep -qx "bundle terms" "$claude/cloud-kit/shelf/nested/LICENSE"
+check "shelf skills are installed" grep -qx polish "$claude/cloud-kit/shelf/polish/SKILL.md"
+check "a shelf skill can share a listed skill's name" grep -q "name: prove-it" "$claude/skills/prove-it/SKILL.md"
+check "report lists the shelf" grep -qx -- "- Shelf: polish prove-it nested" "$claude/cloud-kit/report.md"
+check "report shows no problems" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+echo two >"$other/pack/polish/SKILL.md" && git -C "$other" -c user.name=t -c user.email=t@example.com commit -qam two
+load "$home"
+check "a newer upstream version is not picked up" grep -qx polish "$claude/skills/polish/SKILL.md"
+mv "$other" "$other.away"
+load "$home"
+check "the session is told when a source is unreachable" grep -q "Could not install skill polish" "$claude/CLAUDE.md"
+check "the copy already installed stays" grep -qx polish "$claude/skills/polish/SKILL.md"
+check "the shelf copy stays too" grep -qx polish "$claude/cloud-kit/shelf/polish/SKILL.md"
+check "the kit's own skills still install" [ -f "$claude/skills/prove-it/SKILL.md" ]
+mv "$other.away" "$other"
+load "$home"
+check "the next run recovers" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+: >"$repo/skills/sources.txt" && : >"$repo/skills/shelf.txt" && commit "drop sources"
+load "$home"
+check "a dropped source is removed" gone "$claude/skills/polish"
+check "a dropped shelf skill is removed" gone "$claude/cloud-kit/shelf/polish"
+
+echo "# Pasted above another setup script"
+new_home stacked
+{ cat "$root/loader.sh" && echo 'echo "the other script ran"'; } >"$tmp/stacked.sh"
+HOME="$home" KIT_REPO="file://$repo" bash "$tmp/stacked.sh" >"$tmp/out" 2>&1
+check "the kit is installed" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+check "the other script still runs" grep -qx "the other script ran" "$tmp/out"
+
 echo "# Kit can't be fetched"
 new_home offline
+printf 'no newline at the end' >"$claude/CLAUDE.md"
 check "exits 0" load "$home" "file://$tmp/nowhere"
 check "the session is told" grep -q "did not load" "$claude/CLAUDE.md"
 load "$home"
 check "a later good run replaces the note" lacks "did not load" "$claude/CLAUDE.md"
+check "the shared rules arrive" grep -q "Shared working rules" "$claude/CLAUDE.md"
 load "$home" "file://$tmp/nowhere"
 check "a later failed run keeps the working rules" grep -q "Shared working rules" "$claude/CLAUDE.md"
 
