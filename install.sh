@@ -264,4 +264,6 @@ rm -rf "$kit/sources"
 install_rules
 write_report
 cat "$kit/report.md"
+# Temporary test: are environments only cached when setup lasts a while?
+[ "$SECONDS" -ge 60 ] || sleep "$((60 - SECONDS))"
 [ "${#problems[@]}" -eq 0 ]
