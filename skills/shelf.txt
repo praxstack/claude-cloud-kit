@@ -75,17 +75,6 @@ addyosmani/web-quality-skills afa8da942115f2961fdbfa80807ea0b232ff6c00 skills/co
 addyosmani/web-quality-skills afa8da942115f2961fdbfa80807ea0b232ff6c00 skills/performance
 anthropics/skills 719bc4d770751e89b8937629f83a2f87bcdef070 skills/webapp-testing
 vercel-labs/agent-browser e461e8e92fc8b90d1952259f52b0351045ee6594 skills/agent-browser
-# Engineering: tstack
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/babysit-pr
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/catch-up
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/council
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/file-pr
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/full-send
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/full-stop
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/leaving-pr-comments
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/modernize
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/sol-loop
-t3dotgg/tstack b4260d887cf22bd26617cdf86847138577d46414 skills/takeover
 # Packs: written by packs/packs.py in praxstack/skills-and-personas. Change them there.
 # pstack
 praxstack/cursor-plugins 463449a27d9b2162bb7230d1867470a6133d44a4 pstack/skills/architect
@@ -148,6 +137,17 @@ praxstack/cursor-plugins 463449a27d9b2162bb7230d1867470a6133d44a4 pstack/skills/
 praxstack/cursor-plugins 463449a27d9b2162bb7230d1867470a6133d44a4 pstack/skills/typescript-best-practices
 praxstack/cursor-plugins 463449a27d9b2162bb7230d1867470a6133d44a4 pstack/skills/unslop
 praxstack/cursor-plugins 463449a27d9b2162bb7230d1867470a6133d44a4 pstack/skills/why
+# tstack
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/babysit-pr
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/catch-up
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/council
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/file-pr
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/full-send
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/full-stop
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/leaving-pr-comments
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/modernize
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/sol-loop
+praxstack/tstack-generic 6c53ef1e427b55718e3eedfe6c4ce8a7f0269d5b skills/takeover
 # mattpocock
 praxstack/aihero-mattpocock-skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/engineering/ask-matt
 praxstack/aihero-mattpocock-skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/engineering/code-review

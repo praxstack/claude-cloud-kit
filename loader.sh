@@ -31,8 +31,8 @@
 #     https://github.com/praxstack/cursor-plugins
 #     https://github.com/praxstack/garrytan-gstack
 #     https://github.com/praxstack/obra-superpowers
+#     https://github.com/praxstack/tstack-generic
 #     https://github.com/shadcn-ui/ui
-#     https://github.com/t3dotgg/tstack
 #     https://github.com/vercel-labs/agent-browser
 #     https://github.com/vercel-labs/agent-skills
 #   Other sources, listed for reference and not installed:
@@ -42,6 +42,7 @@
 #     https://github.com/mattpocock/skills (the original of praxstack/aihero-mattpocock-skills)
 #     https://github.com/obra/superpowers (the original of praxstack/obra-superpowers)
 #     https://github.com/cursor/plugins (the original of praxstack/cursor-plugins)
+#     https://github.com/t3dotgg/tstack (the original of praxstack/tstack-generic)
 #     https://github.com/vercel-labs/skills
 #     https://github.com/Fission-AI/OpenSpec
 #     https://github.com/github/spec-kit
