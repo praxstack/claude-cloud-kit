@@ -23,21 +23,25 @@
 #     https://github.com/Leonxlnx/taste-skill-classics
 #     https://github.com/LeoStehlik/no-slop-ui
 #     https://github.com/LottieFiles/motion-design-skill
-#     https://github.com/mattpocock/skills
 #     https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 #     https://github.com/Nutlope/hallmark
-#     https://github.com/obra/superpowers
 #     https://github.com/pbakaus/impeccable
 #     https://github.com/prathameshagrawal/design-anti-slop
+#     https://github.com/praxstack/aihero-mattpocock-skills
 #     https://github.com/praxstack/cursor-plugins
+#     https://github.com/praxstack/garrytan-gstack
+#     https://github.com/praxstack/obra-superpowers
 #     https://github.com/shadcn-ui/ui
 #     https://github.com/t3dotgg/tstack
 #     https://github.com/vercel-labs/agent-browser
 #     https://github.com/vercel-labs/agent-skills
 #   Other sources, listed for reference and not installed:
-#     https://github.com/praxstack/skills-and-personas
+#     https://github.com/praxstack/skills-and-personas (keeps the skill packs up to date)
 #     https://github.com/praxstack/ledger-atlas (scripts/cloud-skill-setup.sh, installs many of these)
-#     https://github.com/garrytan/gstack
+#     https://github.com/garrytan/gstack (the original of praxstack/garrytan-gstack)
+#     https://github.com/mattpocock/skills (the original of praxstack/aihero-mattpocock-skills)
+#     https://github.com/obra/superpowers (the original of praxstack/obra-superpowers)
+#     https://github.com/cursor/plugins (the original of praxstack/cursor-plugins)
 #     https://github.com/vercel-labs/skills
 #     https://github.com/Fission-AI/OpenSpec
 #     https://github.com/github/spec-kit
