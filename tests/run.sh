@@ -93,12 +93,36 @@ check "exits 0" load "$home"
 check "CLAUDE.md is left alone" [ "$(cat "$claude/CLAUDE.md")" = $'<!-- cloud-kit:start -->\nkeep me' ]
 check "report says so" grep -q "markers are damaged" "$claude/cloud-kit/report.md"
 
+new_home reversed
+printf '<!-- cloud-kit:end -->\n<!-- cloud-kit:start -->\nkeep me\n' >"$claude/CLAUDE.md"
+load "$home"
+check "markers in the wrong order are left alone too" grep -qx "keep me" "$claude/CLAUDE.md"
+
+echo "# A skill fails to copy"
+new_home copyfail
+# shellcheck disable=SC2016 # expands in the stub, not here
+printf '#!/bin/sh\nfor last; do :; done\nmkdir -p "$last"\nexit 1\n' >"$tmp/bin/cp" && chmod +x "$tmp/bin/cp"
+load "$home"
+rm "$tmp/bin/cp"
+check "the session is told" grep -q "Could not copy skill" "$claude/CLAUDE.md"
+load "$home"
+check "the next run repairs it" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+
+echo "# Pasted above another setup script"
+new_home stacked
+{ cat "$root/loader.sh" && echo 'echo "the other script ran"'; } >"$tmp/stacked.sh"
+HOME="$home" KIT_REPO="file://$repo" bash "$tmp/stacked.sh" >"$tmp/out" 2>&1
+check "the kit is installed" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+check "the other script still runs" grep -qx "the other script ran" "$tmp/out"
+
 echo "# Kit can't be fetched"
 new_home offline
+printf 'no newline at the end' >"$claude/CLAUDE.md"
 check "exits 0" load "$home" "file://$tmp/nowhere"
 check "the session is told" grep -q "did not load" "$claude/CLAUDE.md"
 load "$home"
 check "a later good run replaces the note" lacks "did not load" "$claude/CLAUDE.md"
+check "the shared rules arrive" grep -q "Shared working rules" "$claude/CLAUDE.md"
 load "$home" "file://$tmp/nowhere"
 check "a later failed run keeps the working rules" grep -q "Shared working rules" "$claude/CLAUDE.md"
 

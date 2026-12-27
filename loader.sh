@@ -1,6 +1,7 @@
 #!/bin/bash
 # claude-cloud-kit loader. Paste this whole file into a cloud environment's Setup script.
 # It fetches the kit and runs install.sh. It never stops a session from starting.
+# If the environment already has a setup script, paste this above it. Both will run.
 # To pin an environment, set KIT_REF to a tag. To test a change, set it to a branch.
 #
 # Public repositories
@@ -24,6 +25,7 @@
 #     https://github.com/upstash/context7
 #     https://github.com/microsoft/playwright-cli
 
+(
 KIT_REPO="${KIT_REPO:-https://github.com/praxstack/claude-cloud-kit}"
 KIT_REF="${KIT_REF:-main}"
 
@@ -53,6 +55,7 @@ else
   # Tell the session, unless an earlier copy of the rules is already in place.
   if ! grep -qs 'cloud-kit:start' "$claude/CLAUDE.md"; then
     cat >>"$claude/CLAUDE.md" <<NOTE
+
 <!-- cloud-kit:start -->
 The shared rules and skills did not load: setup could not fetch $KIT_REPO ($KIT_REF).
 Tell the user once. To load them in this session, run:
@@ -62,3 +65,4 @@ NOTE
   fi
 fi
 exit 0
+)

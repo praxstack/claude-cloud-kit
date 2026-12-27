@@ -37,7 +37,7 @@ install_tools() {
 }
 
 install_skills() {
-  local dir name target
+  local dir name target staged="$kit/skill.new" keep=()
   for dir in "$src"/skills/*/; do
     name="$(basename "$dir")"
     target="$claude/skills/$name"
@@ -45,17 +45,21 @@ install_skills() {
       problem "Skipped skill $name: $target exists and is not from this kit"
       continue
     fi
-    if rm -rf "$target" && cp -R "${dir%/}" "$target"; then
+    # Copy to one side first, so a failed copy never replaces a working skill.
+    rm -rf "$staged"
+    if cp -R "${dir%/}" "$staged" && rm -rf "$target" && mv "$staged" "$target"; then
       installed+=("$name")
     else
       problem "Could not copy skill $name"
     fi
+    [ -e "$target" ] && keep+=("$name")
   done
+  rm -rf "$staged"
   # Remove skills an earlier run installed that the kit no longer has.
   while read -r name; do
     [ -n "$name" ] && [ ! -d "$src/skills/$name" ] && rm -rf "${claude:?}/skills/$name"
   done <"$owned"
-  printf '%s\n' "${installed[@]}" >"$owned"
+  printf '%s\n' "${keep[@]}" >"$owned"
 }
 
 install_rules() {
@@ -63,7 +67,8 @@ install_rules() {
   touch "$file"
   starts="$(grep -cxF -- "$start_mark" "$file")"
   ends="$(grep -cxF -- "$end_mark" "$file")"
-  if [ "$starts" != "$ends" ] || [ "$starts" -gt 1 ]; then
+  if [ "$starts" != "$ends" ] || [ "$starts" -gt 1 ] ||
+    { [ "$starts" = 1 ] && [ "$(grep -xF -e "$start_mark" -e "$end_mark" "$file" | head -1)" != "$start_mark" ]; }; then
     problem "Left $file alone: its cloud-kit markers are damaged"
     return
   fi

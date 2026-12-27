@@ -14,7 +14,7 @@ flowchart LR
 ## Set up an environment
 
 1. Open the environment at [claude.ai/code](https://claude.ai/code) and select **Setup script**.
-2. Paste all of [`loader.sh`](loader.sh) and save.
+2. Paste all of [`loader.sh`](loader.sh) and save. If there's already a script, paste the loader above it and keep both.
 3. Start a new session and ask: "Is the cloud kit set up?"
 
 The environment's network access must allow `github.com`. The default **Limited** level does.
