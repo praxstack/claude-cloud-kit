@@ -8,7 +8,7 @@ description: Check, repair or update the shared cloud setup (claude-cloud-kit). 
 ## Check
 
 1. Read `~/.claude/cloud-kit/report.md`. It gives the version, the skills installed and any problems.
-2. If there is no report, setup never finished here. If `~/.claude/CLAUDE.md` has a cloud-kit note, it says why. If not, the environment probably has no loader in its Setup script.
+2. If there is no report, setup never finished here. If `~/.claude/CLAUDE.md` has a cloud-kit note, it says why. If not, the environment has no loader in its Setup script, or the one-line setup could not reach `raw.githubusercontent.com`.
 3. Compare the version with the newest one:
 
 ```bash

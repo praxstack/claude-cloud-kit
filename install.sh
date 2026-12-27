@@ -30,11 +30,12 @@ problem() {
 
 install_npm_tools() {
   local missing=() name root
-  command -v npm >/dev/null || return 0
+  command -v npm >/dev/null || { echo "npm is not installed" >"$kit/npm.log"; return 1; }
   root="$(npm root -g)"
   while read -r name; do
     [[ -z "$name" || "$name" == \#* ]] && continue
-    [ "$(jq -r .version "$root/${name%@*}/package.json" 2>/dev/null)" = "${name##*@}" ] || missing+=("$name")
+    # Any version counts: another setup step may need the one it installed.
+    [ -e "$root/${name%@*}/package.json" ] || missing+=("$name")
   done <"$src/tools/npm.txt"
   [ "${#missing[@]}" -eq 0 ] && return
   timeout -k 5 90 npm install -g --ignore-scripts --no-audit --no-fund "${missing[@]}" >"$kit/npm.log" 2>&1
