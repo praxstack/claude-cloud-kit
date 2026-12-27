@@ -158,6 +158,15 @@ check "shelf skills are installed" grep -qx polish "$claude/cloud-kit/shelf/poli
 check "a shelf skill can share a listed skill's name" grep -q "name: prove-it" "$claude/skills/prove-it/SKILL.md"
 check "report lists the shelf" grep -qx -- "- Shelf: polish prove-it nested" "$claude/cloud-kit/report.md"
 check "report shows no problems" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
+new_home stall
+real_git="$(command -v git)"
+# shellcheck disable=SC2016 # expands in the stub, not here
+printf '#!/bin/sh\ncase "$*" in *"/sources/"*" fetch "*) [ -e "$HOME/stalled" ] || { touch "$HOME/stalled"; exit 1; } ;; esac\nexec %s "$@"\n' "$real_git" >"$tmp/bin/git" && chmod +x "$tmp/bin/git"
+load "$home"
+rm "$tmp/bin/git"
+hash -r
+check "a download that fails once is tried again" [ -e "$home/stalled" -a -f "$claude/skills/polish/SKILL.md" ]
+new_home outside
 echo two >"$other/pack/polish/SKILL.md" && git -C "$other" -c user.name=t -c user.email=t@example.com commit -qam two
 load "$home"
 check "a newer upstream version is not picked up" grep -qx polish "$claude/skills/polish/SKILL.md"

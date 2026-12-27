@@ -28,6 +28,15 @@ problem() {
   echo "[cloud-kit] $1" >&2
 }
 
+# Downloads normally take a few seconds, but one can stall. Give up early and try again.
+retry() {
+  timeout -k 5 15 "$@" && return
+  echo "Trying again after 15 seconds or an error: $*" >&2
+  timeout -k 5 40 "$@" && return
+  echo "Gave up after 40 seconds or an error: $*" >&2
+  return 1
+}
+
 install_npm_tools() {
   local missing=() name root
   command -v npm >/dev/null || { echo "npm is not installed" >"$kit/npm.log"; return 1; }
@@ -67,13 +76,13 @@ install_gstack() {
   rm -f "$dir/commit"
   # Its setup hangs in a partial clone, so this one is complete.
   git init -q "$dir/src" &&
-    timeout -k 5 45 git -C "$dir/src" fetch -q --depth 1 "${KIT_SOURCES_URL:-https://github.com}/$repo" "$commit" &&
+    retry git -C "$dir/src" fetch -q --depth 1 "${KIT_SOURCES_URL:-https://github.com}/$repo" "$commit" &&
     git -C "$dir/src" checkout -qf FETCH_HEAD || return 1
   # Turn usage counts off before anything runs, unless someone already chose.
   if [ ! -e "$HOME/.gstack/config.yaml" ]; then
     "$config" set telemetry off && "$config" set update_check false || return 1
   fi
-  CI=1 PATH="$PATH:$HOME/.bun/bin" timeout -k 5 90 "$dir/src/setup" --host claude --prefix --pack full -q \
+  CI=1 PATH="$PATH:$HOME/.bun/bin" timeout -k 5 75 "$dir/src/setup" --host claude --prefix --pack full -q \
     --no-team --no-browser --no-plan-tune-hooks --no-timeline-stop-hook --no-destructive-guard \
     --no-skill-routing --no-skill-contracts --no-ceo-review-gate --no-harness-auto \
     --claude-install-root "$dir/skills" </dev/null || return 1
@@ -117,8 +126,8 @@ fetch_source() {
   git init -q "$dir.new" &&
     git -C "$dir.new" remote add origin "${KIT_SOURCES_URL:-https://github.com}/$repo" &&
     git -C "$dir.new" sparse-checkout set --no-cone "${paths[@]}" &&
-    timeout -k 5 45 git -C "$dir.new" fetch -q --depth 1 --filter=blob:none origin "$commit" &&
-    timeout -k 5 45 git -C "$dir.new" checkout -q FETCH_HEAD &&
+    retry git -C "$dir.new" fetch -q --depth 1 --filter=blob:none origin "$commit" &&
+    retry git -C "$dir.new" checkout -q FETCH_HEAD &&
     mv "$dir.new" "$dir"
 }
 
