@@ -1,0 +1,2 @@
+# Ubuntu packages to install, one per line. Only add what most projects need.
+shellcheck
