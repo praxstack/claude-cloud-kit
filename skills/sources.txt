@@ -1,0 +1,5 @@
+# Skills from other public repositories, one per line:
+#   owner/repo  full-commit-sha  path/to/skill-folder  [name]
+# The folder must hold a SKILL.md. Use . when it is the repository root.
+# The name defaults to the folder's name, or the repository's name for the root.
+# Before adding a line or changing a commit, read the skill and its scripts, and check its license.

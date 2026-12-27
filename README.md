@@ -29,6 +29,7 @@ The environment's network access must allow `github.com`. The default **Limited*
 | [`skills/prove-it`](skills/prove-it/SKILL.md) | Check that work really works before calling it done |
 | [`skills/contribute`](skills/contribute/SKILL.md) | Be a good contributor to projects you don't own |
 | [`skills/kit-doctor`](skills/kit-doctor/SKILL.md) | Check, repair or update this setup |
+| [`skills/sources.txt`](skills/sources.txt) | Skills from other public repositories, each pinned to an exact commit |
 | [`tools/apt.txt`](tools/apt.txt) | Ubuntu packages that cloud sessions don't already have |
 
 ## How it behaves
@@ -41,7 +42,7 @@ The environment's network access must allow `github.com`. The default **Limited*
 
 Open a pull request. `bash tests/run.sh` checks the files and runs the real loader in throwaway folders.
 
-The loader follows `main`, and what it fetches runs as root in every environment. Review changes to `install.sh` and `tools/` with that in mind. To hold an environment at one version, set `KIT_REF` in its loader to a tag.
+The loader follows `main`, and what it fetches runs as root in every environment. Review changes to `install.sh`, `skills/sources.txt` and `tools/` with that in mind. To hold an environment at one version, set `KIT_REF` in its loader to a tag.
 
 Rules and skill descriptions take up room in every session, so the bar for adding one is high:
 

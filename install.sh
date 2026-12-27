@@ -36,30 +36,79 @@ install_tools() {
     problem "Could not install: ${missing[*]} (see $kit/apt.log)"
 }
 
-install_skills() {
-  local dir name target staged="$kit/skill.new" keep=()
-  for dir in "$src"/skills/*/; do
-    name="$(basename "$dir")"
-    target="$claude/skills/$name"
-    if [ -e "$target" ] && ! grep -qxF "$name" "$owned"; then
-      problem "Skipped skill $name: $target exists and is not from this kit"
-      continue
+# Prints "repo commit path name" for each line of skills/sources.txt.
+list_sources() {
+  local repo commit path name
+  while read -r repo commit path name; do
+    [[ -z "$repo" || "$repo" == \#* ]] && continue
+    if [ -z "$name" ]; then
+      if [ "$path" = . ]; then name="${repo##*/}"; else name="${path##*/}"; fi
     fi
-    # Copy to one side first, so a failed copy never replaces a working skill.
-    rm -rf "$staged"
-    if cp -R "${dir%/}" "$staged" && rm -rf "$target" && mv "$staged" "$target"; then
-      installed+=("$name")
-    else
-      problem "Could not copy skill $name"
-    fi
-    [ -e "$target" ] && keep+=("$name")
-  done
+    echo "$repo $commit $path $name"
+  done <"$src/skills/sources.txt"
+}
+
+source_dir() { echo "$kit/sources/${1/\//--}@$2"; } # source_dir repo commit
+
+# Downloads one repository at one commit, with only the folders the kit uses.
+fetch_source() {
+  local repo="$1" commit="$2" dir paths
+  dir="$(source_dir "$repo" "$commit")"
+  mapfile -t paths < <(list_sources | awk -v r="$repo" -v c="$commit" '$1==r && $2==c {print $3 == "." ? "/*" : "/" $3 "/"}')
+  git init -q "$dir.new" &&
+    git -C "$dir.new" remote add origin "${KIT_SOURCES_URL:-https://github.com}/$repo" &&
+    git -C "$dir.new" sparse-checkout set --no-cone "${paths[@]}" &&
+    timeout -k 5 45 git -C "$dir.new" fetch -q --depth 1 --filter=blob:none origin "$commit" &&
+    timeout -k 5 45 git -C "$dir.new" checkout -q FETCH_HEAD &&
+    mv "$dir.new" "$dir"
+}
+
+fetch_sources() {
+  local repo commit
+  rm -rf "$kit/sources"
+  mkdir -p "$kit/sources"
+  while read -r repo commit; do
+    fetch_source "$repo" "$commit" &
+  done < <(list_sources | awk '{print $1, $2}' | sort -u)
+  wait
+}
+
+install_skill() { # install_skill name folder
+  local name="$1" dir="$2" target="$claude/skills/$1" staged="$kit/skill.new"
+  if [[ " ${wanted[*]} " == *" $name "* ]]; then
+    problem "Skipped a second skill named $name"
+    return
+  fi
+  wanted+=("$name")
+  if [ -e "$target" ] && ! grep -qxF "$name" "$owned"; then
+    problem "Skipped skill $name: $target exists and is not from this kit"
+    return
+  fi
+  # Copy to one side first, so a failed copy never replaces a working skill.
   rm -rf "$staged"
+  if [ -f "$dir/SKILL.md" ] && cp -R "$dir" "$staged" && rm -rf "$staged/.git" "$target" && mv "$staged" "$target"; then
+    installed+=("$name")
+  else
+    problem "Could not install skill $name"
+  fi
+  rm -rf "$staged"
+  [ -e "$target" ] && keep+=("$name")
+}
+
+install_skills() {
+  local dir name repo commit path wanted=() keep=()
+  for dir in "$src"/skills/*/; do
+    install_skill "$(basename "$dir")" "${dir%/}"
+  done
+  while read -r repo commit path name; do
+    install_skill "$name" "$(source_dir "$repo" "$commit")/$path"
+  done < <(list_sources)
   # Remove skills an earlier run installed that the kit no longer has.
   while read -r name; do
-    [ -n "$name" ] && [ ! -d "$src/skills/$name" ] && rm -rf "${claude:?}/skills/$name"
+    [[ -z "$name" || " ${wanted[*]} " == *" $name "* ]] || rm -rf "${claude:?}/skills/$name"
   done <"$owned"
   printf '%s\n' "${keep[@]}" >"$owned"
+  rm -rf "$kit/sources"
 }
 
 install_rules() {
@@ -98,7 +147,9 @@ write_report() {
   } >"$kit/report.md"
 }
 
+fetch_sources &
 [ "${KIT_SKIP_TOOLS:-}" = 1 ] || install_tools
+wait
 install_skills
 install_rules
 write_report
