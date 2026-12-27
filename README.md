@@ -1,6 +1,6 @@
 # claude-cloud-kit
 
-One set of working rules and skills for every Claude Code cloud environment. You paste a small loader into each environment once. After that, you change things here and every environment picks them up.
+One set of working rules and skills for every Claude Code cloud environment. You add one line to each environment once. After that, you change things here and every environment picks them up.
 
 ```mermaid
 flowchart LR
@@ -14,10 +14,16 @@ flowchart LR
 ## Set up an environment
 
 1. Open the environment at [claude.ai/code](https://claude.ai/code) and select **Setup script**.
-2. Paste all of [`loader.sh`](loader.sh) and save. If there's already a script, paste the loader above it and keep both.
+2. Add this line, and save. If there's already a script, put the line right under its first line (`#!/bin/bash`) and keep the rest.
+
+   ```bash
+   curl -fsSL --retry 3 --max-time 20 https://raw.githubusercontent.com/praxstack/claude-cloud-kit/main/loader.sh | bash || true
+   ```
+
+   It runs [`loader.sh`](loader.sh). You can paste that whole file instead, which also tells Claude when GitHub couldn't be reached.
 3. Start a new session and ask: "Is the cloud kit set up?"
 
-The environment's network access must allow `github.com`. The default **Limited** level does.
+The environment's network access must allow `github.com` and `raw.githubusercontent.com`. The default **Limited** level does.
 
 ## What's inside
 
@@ -33,7 +39,7 @@ The environment's network access must allow `github.com`. The default **Limited*
 | [`skills/eng-craft`](skills/eng-craft/SKILL.md) | Pick the right engineering skill from pstack, tstack, Matt Pocock and Superpowers |
 | [`skills/sources.txt`](skills/sources.txt) | Skills from other public repositories, each pinned to an exact commit |
 | [`skills/shelf.txt`](skills/shelf.txt) | More of the same, installed but not listed. A listed skill points to them, so they take no room in the skill list. |
-| [`tools/apt.txt`](tools/apt.txt) | Ubuntu packages that cloud sessions don't already have |
+| [`tools/`](tools) | Ubuntu and npm packages that cloud sessions don't already have |
 
 ## How it behaves
 
@@ -55,4 +61,4 @@ Rules and skill descriptions take up room in every session, so the bar for addin
 
 ## Use it yourself
 
-Fork it, change `KIT_REPO` in `loader.sh` to your fork, and make the rules your own. [Apache 2.0 licensed](LICENSE).
+Fork it, change the address in `loader.sh` and in the setup line to your fork, and make the rules your own. [Apache 2.0 licensed](LICENSE).

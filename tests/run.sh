@@ -64,6 +64,8 @@ for line in "${sources[@]}"; do
   check "source stays inside its repository: $line" lacks -F '..' <<<"$line"
 done
 
+check "every npm package has an exact version" lacks -vE '^#|^(@[a-z0-9._-]+/)?[a-z0-9._-]+@[0-9]+\.[0-9]+\.[0-9]+$' "$root/tools/npm.txt"
+
 echo "# First run"
 new_home first
 echo "my own rule" >"$claude/CLAUDE.md"

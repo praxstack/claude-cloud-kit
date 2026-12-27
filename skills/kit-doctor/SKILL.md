@@ -28,9 +28,9 @@ If the folder is missing, use the command in the cloud-kit note, or clone the re
 
 ## Fix it for every session
 
-- **No loader:** the user pastes `loader.sh` into the environment's Setup script. If you have a tool that edits this environment, propose the change with it.
+- **No loader:** add the setup line from the kit's README to the environment's Setup script, above anything already there. If you have a tool that edits this environment, propose the change with it. Otherwise give the user the line to paste.
 - **Old copy:** saving any change to the Setup script rebuilds the cache.
-- **Could not fetch:** the environment's network access must allow `github.com`.
+- **Could not fetch:** the environment's network access must allow `github.com` and `raw.githubusercontent.com`.
 - **A wrong rule or skill:** change it in the kit's repository with a pull request. Edits under `~/.claude` are lost.
 
 ## Report
