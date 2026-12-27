@@ -31,6 +31,7 @@ repo="$tmp/repo"
 mkdir "$repo"
 (cd "$root" && tar cf - --exclude=.git .) | tar xf - -C "$repo"
 : >"$repo/skills/sources.txt"
+: >"$repo/skills/shelf.txt"
 export KIT_SOURCES_URL="file://$tmp"
 commit() { git -C "$repo" add -A && git -C "$repo" -c user.name=t -c user.email=t@example.com commit -qm "$1"; }
 git -C "$repo" init -q -b main && commit start
@@ -56,7 +57,7 @@ for file in "$root"/skills/*/SKILL.md; do
   check "$name: description is 1 to 250 characters" [ "${#description}" -ge 1 -a "${#description}" -le 250 ]
 done
 
-mapfile -t sources < <(grep -v '^#' "$root/skills/sources.txt")
+mapfile -t sources < <(grep -hv '^#' "$root/skills/sources.txt" "$root/skills/shelf.txt")
 for line in "${sources[@]}"; do
   check "source is well formed: $line" grep -qxE '[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+ +[0-9a-f]{40} +[A-Za-z0-9_./-]+( +[a-z0-9-]+)?' <<<"$line"
   check "source stays inside its repository: $line" lacks -F '..' <<<"$line"
@@ -124,15 +125,21 @@ mkdir -p "$other/pack/polish/scripts" "$other/unused"
 echo polish >"$other/pack/polish/SKILL.md"
 echo script >"$other/pack/polish/scripts/run.sh"
 echo root >"$other/SKILL.md"
+echo terms >"$other/LICENSE"
 git -C "$other" init -q && git -C "$other" config uploadpack.allowFilter true
 git -C "$other" add -A && git -C "$other" -c user.name=t -c user.email=t@example.com commit -qm one
 pin="$(git -C "$other" rev-parse HEAD)"
 printf '# note\nsomeone/things %s pack/polish\nsomeone/things %s . whole\n' "$pin" "$pin" >"$repo/skills/sources.txt"
+printf 'someone/things %s pack/polish\nsomeone/things %s pack/polish prove-it\n' "$pin" "$pin" >"$repo/skills/shelf.txt"
 commit sources
 load "$home"
 check "a skill in a subfolder is installed whole" grep -qx script "$claude/skills/polish/scripts/run.sh"
 check "a skill at the root gets the name it was given" grep -qx root "$claude/skills/whole/SKILL.md"
 check "git data is not copied" gone "$claude/skills/whole/.git"
+check "the repository's license comes along" grep -qx terms "$claude/skills/polish/LICENSE"
+check "shelf skills are installed" grep -qx polish "$claude/cloud-kit/shelf/polish/SKILL.md"
+check "a shelf skill can share a listed skill's name" grep -q "name: prove-it" "$claude/skills/prove-it/SKILL.md"
+check "report lists the shelf" grep -qx -- "- Shelf: polish prove-it" "$claude/cloud-kit/report.md"
 check "report shows no problems" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
 echo two >"$other/pack/polish/SKILL.md" && git -C "$other" -c user.name=t -c user.email=t@example.com commit -qam two
 load "$home"
@@ -141,13 +148,15 @@ mv "$other" "$other.away"
 load "$home"
 check "the session is told when a source is unreachable" grep -q "Could not install skill polish" "$claude/CLAUDE.md"
 check "the copy already installed stays" grep -qx polish "$claude/skills/polish/SKILL.md"
+check "the shelf copy stays too" grep -qx polish "$claude/cloud-kit/shelf/polish/SKILL.md"
 check "the kit's own skills still install" [ -f "$claude/skills/prove-it/SKILL.md" ]
 mv "$other.away" "$other"
 load "$home"
 check "the next run recovers" grep -qx -- "- Problems: 0" "$claude/cloud-kit/report.md"
-: >"$repo/skills/sources.txt" && commit "drop sources"
+: >"$repo/skills/sources.txt" && : >"$repo/skills/shelf.txt" && commit "drop sources"
 load "$home"
 check "a dropped source is removed" gone "$claude/skills/polish"
+check "a dropped shelf skill is removed" gone "$claude/cloud-kit/shelf/polish"
 
 echo "# Pasted above another setup script"
 new_home stacked

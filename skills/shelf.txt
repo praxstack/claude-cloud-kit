@@ -1,0 +1,3 @@
+# Skills that are installed but not listed, in the same format as sources.txt.
+# They go to ~/.claude/cloud-kit/shelf/<name>. Claude sees one only when a listed skill
+# points to it, so a shelf skill costs no room in the skill list.
