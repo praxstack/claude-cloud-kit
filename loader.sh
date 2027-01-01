@@ -9,9 +9,11 @@
 #     https://github.com/praxstack/claude-cloud-kit
 #   Skills the kit installs come from these, each at a fixed commit:
 #     https://github.com/abdiraimov-otabek/dashboard-design-skill
+#     https://github.com/addyosmani/agent-skills
 #     https://github.com/addyosmani/web-quality-skills
 #     https://github.com/agshinrajabov/no-slop-design
 #     https://github.com/anthropics/skills
+#     https://github.com/cathrynlavery/diagram-design
 #     https://github.com/CloudAI-X/threejs-skills
 #     https://github.com/Dionisselami/thinkui-anti-slop
 #     https://github.com/emilkowalski/skills
@@ -20,6 +22,7 @@
 #     https://github.com/heydamir/unslop
 #     https://github.com/heygen-com/hyperframes
 #     https://github.com/jakubkrehel/skills
+#     https://github.com/juliobsz/skills
 #     https://github.com/Leonxlnx/taste-skill-classics
 #     https://github.com/LeoStehlik/no-slop-ui
 #     https://github.com/LottieFiles/motion-design-skill
@@ -33,8 +36,11 @@
 #     https://github.com/praxstack/obra-superpowers
 #     https://github.com/praxstack/tstack-generic
 #     https://github.com/shadcn-ui/ui
+#     https://github.com/trailofbits/skills
 #     https://github.com/vercel-labs/agent-browser
 #     https://github.com/vercel-labs/agent-skills
+#     https://github.com/wondelai/skills
+#     https://github.com/zarazhangrui/frontend-slides
 #   Other sources, listed for reference and not installed:
 #     https://github.com/praxstack/skills-and-personas (keeps the skill packs up to date)
 #     https://github.com/praxstack/ledger-atlas (scripts/cloud-skill-setup.sh, installs many of these)
