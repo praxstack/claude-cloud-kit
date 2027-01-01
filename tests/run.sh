@@ -76,6 +76,7 @@ for line in "${sources[@]}"; do
 done
 
 check "every npm package has an exact version" lacks -vE '^#|^(@[a-z0-9._-]+/)?[a-z0-9._-]+@[0-9]+\.[0-9]+\.[0-9]+$' "$root/tools/npm.txt"
+check "every Python package has an exact version" lacks -vE '^#|^[A-Za-z0-9._-]+==[0-9]+(\.[0-9]+)+$' "$root/tools/python.txt"
 
 echo "# First run"
 new_home first

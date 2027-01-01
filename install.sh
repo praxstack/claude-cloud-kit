@@ -50,6 +50,18 @@ install_npm_tools() {
   timeout -k 5 90 npm install -g --ignore-scripts --no-audit --no-fund "${missing[@]}" >"$kit/npm.log" 2>&1
 }
 
+# The packages get a folder of their own, so no other project's Python changes.
+install_python_tools() {
+  local dir="$kit/python"
+  cmp -s "$src/tools/python.txt" "$dir/installed.txt" && "$dir/bin/python" -c 'import weasyprint' && return
+  rm -rf "$dir"
+  python3 -m venv "$dir" &&
+    timeout -k 5 90 "$dir/bin/python" -m pip install -q --disable-pip-version-check --no-deps --only-binary :all: \
+      -r "$src/tools/python.txt" &&
+    "$dir/bin/python" -c 'import weasyprint' &&
+    cp "$src/tools/python.txt" "$dir/installed.txt"
+}
+
 install_tools() {
   local missing=() name
   while read -r name; do
@@ -262,8 +274,11 @@ gstack_job=$!
 if [ "${KIT_SKIP_TOOLS:-}" != 1 ]; then
   install_npm_tools &
   npm_job=$!
+  install_python_tools >"$kit/python.log" 2>&1 &
+  python_job=$!
   install_tools
   wait "$npm_job" || problem "Could not install the npm packages (see $kit/npm.log)"
+  wait "$python_job" || problem "Could not install the Python packages (see $kit/python.log)"
 fi
 wait "$gstack_job" || problem "Could not install gstack (see $kit/gstack.log)"
 wait

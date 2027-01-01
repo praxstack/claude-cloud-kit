@@ -1,0 +1,20 @@
+# Python packages for making and checking PDFs, one per line, as name==exact-version.
+# They go to ~/.claude/cloud-kit/python, apart from the system's Python. Run a script with
+# them as ~/.claude/cloud-kit/python/bin/python. Nothing is added to the system, and no fonts.
+# The list is complete: pip doesn't add anything that isn't here. It takes about 140 MB.
+brotli==1.2.1
+cffi==2.1.1
+cssselect2==0.10.1
+fonttools==4.69.1
+pillow==13.0.0
+pycparser==3.13
+pydyf==0.13.0
+Pygments==2.21.1
+PyMuPDF==1.26.7
+pypdf==7.4.2
+pyphen==0.19.0
+tinycss2==1.5.1
+tinyhtml5==2.1.0
+weasyprint==70.0
+webencodings==0.6.1
+zopfli==0.4.3
