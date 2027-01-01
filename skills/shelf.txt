@@ -101,6 +101,14 @@ addyosmani/agent-skills abeb209c43eb9fff62ab078d48c16d8d11d6257c skills/deprecat
 addyosmani/agent-skills abeb209c43eb9fff62ab078d48c16d8d11d6257c skills/observability-and-instrumentation
 addyosmani/agent-skills abeb209c43eb9fff62ab078d48c16d8d11d6257c skills/ci-cd-and-automation
 shadcn/improve cac56e1ebd3c279aa9153616cfeac7b174ab90f9 skills/improve
+# Engineering: testing AI features
+hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/error-analysis
+hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/eval-audit
+hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/write-judge-prompt
+hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/validate-evaluator
+hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/evaluate-rag
+hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/generate-synthetic-data
+hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/build-review-interface
 # Packs: written by packs/packs.py in praxstack/skills-and-personas. Change them there.
 # pstack
 praxstack/cursor-plugins 463449a27d9b2162bb7230d1867470a6133d44a4 pstack/skills/architect

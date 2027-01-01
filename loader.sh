@@ -1,7 +1,6 @@
 #!/bin/bash
-# claude-cloud-kit loader. Paste this whole file into a cloud environment's Setup script.
-# It fetches the kit, runs install.sh and never stops a session from starting. Paste it above any existing setup script.
-# To pin an environment, set KIT_REF to a tag. To test a change, set it to a branch.
+# claude-cloud-kit loader. Paste this whole file into a cloud environment's Setup script, above anything already there.
+# It fetches the kit, runs install.sh and never stops a session from starting. To pin an environment, set KIT_REF to a tag. To test a change, set it to a branch.
 # Public repositories: this kit first, then where its skills come from, each at a fixed commit:
 #     https://github.com/praxstack/claude-cloud-kit
 #     https://github.com/abdiraimov-otabek/dashboard-design-skill
@@ -18,6 +17,7 @@
 #     https://github.com/enesozturk/dimensional-drawing
 #     https://github.com/flohoeller/affectui
 #     https://github.com/greensock/gsap-skills
+#     https://github.com/hamelsmu/evals-skills
 #     https://github.com/heydamir/unslop
 #     https://github.com/heygen-com/hyperframes
 #     https://github.com/ibelick/skills

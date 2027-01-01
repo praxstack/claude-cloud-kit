@@ -66,6 +66,7 @@ At most three at a time.
 | 3D | `threejs-fundamentals`, then the `threejs-*` skill for the part you need |
 | React Native motion | `animate-expo` |
 | A web app that should feel native on a phone | `mobile-native` |
+| Text that flows around pictures or shapes, or must be measured before it shows | The `@chenglou/pretext` npm package. Its README at github.com/chenglou/pretext has the API |
 | Content that jumps while loading | `fix-layout-shift` |
 
 Use CSS first, the project's animation library second, and add GSAP or Three.js only when neither can do the job.

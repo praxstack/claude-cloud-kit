@@ -32,6 +32,7 @@ grep -m1 '^description' ~/.claude/cloud-kit/shelf/*/SKILL.md ~/.claude/cloud-kit
 | Run work in parallel | `dispatching-parallel-agents` | `swarm`: many workers. `using-git-worktrees`: separate checkouts |
 | Find a bug | `systematic-debugging` | `diagnosing-bugs`: hard to reproduce, or slow. |
 | Write tests first | `test-driven-development` | `tdd`: deciding which seam to test. `property-based-testing`: a rule should hold for every input, such as a parser or encoder |
+| Test how well an AI feature or prompt works | `error-analysis` | `eval-audit`: tests exist, but can they be trusted? `write-judge-prompt`, then `validate-evaluator`: a model does the grading. `evaluate-rag`: answers come from retrieved documents. `generate-synthetic-data`: too few real examples. `build-review-interface`: people do the labelling |
 | Report a performance number | `benchmark-checklist` | |
 | Check a race or an invariant | `create-formal-verification-skill` | `statechart`: draw a TLA+ or Lean model that exists |
 | See what a change could break | `blast-radius` | |
