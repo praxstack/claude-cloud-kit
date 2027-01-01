@@ -1,13 +1,9 @@
 #!/bin/bash
 # claude-cloud-kit loader. Paste this whole file into a cloud environment's Setup script.
-# It fetches the kit and runs install.sh. It never stops a session from starting.
-# If the environment already has a setup script, paste this above it. Both will run.
+# It fetches the kit, runs install.sh and never stops a session from starting. Paste it above any existing setup script.
 # To pin an environment, set KIT_REF to a tag. To test a change, set it to a branch.
-#
-# Public repositories
-#   This kit:
+# Public repositories: this kit first, then where its skills come from, each at a fixed commit:
 #     https://github.com/praxstack/claude-cloud-kit
-#   Skills the kit installs come from these, each at a fixed commit:
 #     https://github.com/abdiraimov-otabek/dashboard-design-skill
 #     https://github.com/addyosmani/agent-skills
 #     https://github.com/addyosmani/web-quality-skills
@@ -17,12 +13,16 @@
 #     https://github.com/CloudAI-X/threejs-skills
 #     https://github.com/Dionisselami/thinkui-anti-slop
 #     https://github.com/emilkowalski/skills
+#     https://github.com/enesozturk/dimensional-drawing
 #     https://github.com/flohoeller/affectui
 #     https://github.com/greensock/gsap-skills
 #     https://github.com/heydamir/unslop
 #     https://github.com/heygen-com/hyperframes
+#     https://github.com/ibelick/skills
+#     https://github.com/Jakubantalik/transitions.dev
 #     https://github.com/jakubkrehel/skills
 #     https://github.com/juliobsz/skills
+#     https://github.com/kaankiziltug/logo-design-skill
 #     https://github.com/Leonxlnx/taste-skill-classics
 #     https://github.com/LeoStehlik/no-slop-ui
 #     https://github.com/LottieFiles/motion-design-skill
@@ -49,6 +49,7 @@
 #     https://github.com/cursor/plugins (the original of praxstack/cursor-plugins)
 #     https://github.com/t3dotgg/tstack (the original of praxstack/tstack-generic)
 #     https://github.com/vercel-labs/skills
+#     https://github.com/VoltAgent/awesome-design-md (style guides of 134 known brands, read on demand)
 #     https://github.com/Fission-AI/OpenSpec
 #     https://github.com/github/spec-kit
 #     https://github.com/Graphify-Labs/graphify

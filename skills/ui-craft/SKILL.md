@@ -29,6 +29,8 @@ They disagree with each other, for example on how long a modal should take to op
 | Motion only | `emil-design-eng` |
 | A video | `hyperframes`, with `hyperframes-cli` |
 | A diagram | `diagram-design` |
+| A logo, favicon or app icon | `logo-design` |
+| A spec drawing of a component, with its measurements | `dimensional-drawing` |
 
 If the user names one of these other leads, use it instead: `frontend-design`, `taste`, `no-slop-ui`, `no-slop-design`, `design-anti-slop`, `thinkui-anti-slop`.
 
@@ -40,6 +42,9 @@ At most three at a time.
 |---|---|
 | Palettes, font pairs and styles to search by industry | `ui-ux-pro-max` |
 | See how the best products solve this | `ui-research` |
+| Find references or build a moodboard from an image, site or idea | `find-references` |
+| Study the style of a site, image or video and rebuild it as code to work from | `extract-taste` |
+| Follow the style of a known brand | `https://raw.githubusercontent.com/VoltAgent/awesome-design-md/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/<brand>/DESIGN.md` has 134, such as `stripe` or `linear.app`. Use it for style only, never the brand's name or logo |
 | Compare several different versions of one piece live | `ui-variants` |
 | A flow that confuses people, or navigation and forms that are hard to use | `ux-heuristics` |
 | React or Next.js speed, or components with too many props | `react-best-practices`, `composition-patterns` |
@@ -49,6 +54,7 @@ At most three at a time.
 | Find weak animations in a codebase | `improve-animations` |
 | Name an effect the user describes | `animation-vocabulary` |
 | Timelines, scroll scenes, SVG and text effects | `gsap-core`, then `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-performance` or `gsap-utils` |
+| Ready CSS for a common transition: dropdown, modal, tabs, toast, skeleton, number change | `transitions-dev` |
 | Page and shared-element transitions in React | `react-view-transitions` |
 | Lottie, or the feeling a motion should give | `motion-design` |
 | 3D | `threejs-fundamentals`, then the `threejs-*` skill for the part you need |

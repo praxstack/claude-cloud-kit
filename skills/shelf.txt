@@ -13,6 +13,8 @@ agshinrajabov/no-slop-design ae2ecc20970ff982a7f2cc7b145d859e1df9ef21 .
 prathameshagrawal/design-anti-slop 5937afd3cd2fd271d0655bf166c1e115dc817f4c skills/design-anti-slop
 Dionisselami/thinkui-anti-slop ec3b48d1b745f5b9482b886f8d8e95ef93bf6796 .
 juliobsz/skills f8ffba28b94a5ca20c5c75821af1c5fce5557a27 awwwards
+ibelick/skills 301548b627b2415413756e85203f1cd1d47b77b4 skills/extract-taste
+ibelick/skills 301548b627b2415413756e85203f1cd1d47b77b4 skills/find-references
 # UI: product screens and components
 abdiraimov-otabek/dashboard-design-skill 16253ae8fdb9a04c397baa3f58afc1de90b82d06 skills/dashboard-design
 flohoeller/affectui 64f1fbe481f0584f4844852c01b8ec84bfe54caa skills/affectui
@@ -42,6 +44,7 @@ greensock/gsap-skills aed9cfd3277740755f6bfc1155c7aa645403b760 skills/gsap-react
 greensock/gsap-skills aed9cfd3277740755f6bfc1155c7aa645403b760 skills/gsap-frameworks
 greensock/gsap-skills aed9cfd3277740755f6bfc1155c7aa645403b760 skills/gsap-performance
 greensock/gsap-skills aed9cfd3277740755f6bfc1155c7aa645403b760 skills/gsap-utils
+Jakubantalik/transitions.dev cc33d357f8b58122b30d722fd08468a16ca30716 skills/transitions-dev
 LottieFiles/motion-design-skill d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb skills/motion-design
 CloudAI-X/threejs-skills 9dd1234d3a3bbc23be6d0d46bce63c2962b940c6 skills/threejs-animation
 CloudAI-X/threejs-skills 9dd1234d3a3bbc23be6d0d46bce63c2962b940c6 skills/threejs-asset-pipeline
@@ -63,8 +66,10 @@ CloudAI-X/threejs-skills 9dd1234d3a3bbc23be6d0d46bce63c2962b940c6 skills/threejs
 CloudAI-X/threejs-skills 9dd1234d3a3bbc23be6d0d46bce63c2962b940c6 skills/threejs-webxr
 heygen-com/hyperframes b458ab34d1acc6dd497383ac9dd2ccfca9172247 skills/hyperframes
 heygen-com/hyperframes b458ab34d1acc6dd497383ac9dd2ccfca9172247 skills/hyperframes-cli
-# UI: diagrams
+# UI: diagrams, spec drawings and logos
 cathrynlavery/diagram-design d11bed3ec1e1da14d7c35999b493090a4f28f69a skills/diagram-design
+enesozturk/dimensional-drawing 5c457437c8c83524308aad3b7443e81adcc13153 skills/dimensional-drawing
+kaankiziltug/logo-design-skill 9e92d677c1c4b971c13f492d62d81a3de7d27442 skills/logo-design
 # UI: review
 jakubkrehel/skills 0c1a63218beb7600046ab5e8b5bd6b6518468a36 skills/better-interface
 jakubkrehel/skills 0c1a63218beb7600046ab5e8b5bd6b6518468a36 skills/better-accessibility
