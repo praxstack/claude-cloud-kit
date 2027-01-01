@@ -46,11 +46,13 @@ At most three at a time.
 | Find references or build a moodboard from an image, site or idea | `find-references` |
 | Study the style of a site, image or video and rebuild it as code to work from | `extract-taste` |
 | Follow the style of a known brand | `https://raw.githubusercontent.com/VoltAgent/awesome-design-md/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md/<brand>/DESIGN.md` has 134, such as `stripe` or `linear.app`. Use it for style only, never the brand's name or logo |
+| Build a site in one strong ready-made style | Fetch one from `https://raw.githubusercontent.com/ostaver/Sharp-design/e44f0c5d50a248a50d87e6eaea32e7b2f3f3e9f1/`: `Atelier/atelier-skill/SKILL.md` (quiet, serif, editorial), `Comfort/comfort-skill/SKILL.md` (warm editorial) or `Mirage/mirage-skill/SKILL.md` (bold type). Take the style, and keep the project's own stack |
 | Compare several different versions of one piece live | `ui-variants` |
 | A flow that confuses people, or navigation and forms that are hard to use | `ux-heuristics` |
 | React or Next.js speed, or components with too many props | `react-best-practices`, `composition-patterns` |
 | Choose a component library, or use shadcn/ui | `pick-ui-library`, `shadcn` |
 | Showy animated React parts to copy in | Read `/llms.txt` on reactbits.dev, magicui.design, beui.dev or ui.aceternity.com, or on evilcharts.com for charts, and install with the shadcn CLI. Use one or two to a page, and skip the paid ones |
+| Find a free site for components, icons, fonts, colours or charts | Download `https://raw.githubusercontent.com/ZenithFr/web-element-repositories/35a5604240b8fec22ecf7e54cbfd2e6876b3d19c/llms.txt` and search it for the need. It lists 422 sites and is too long to read whole |
 | Several things moving together | `choreograph` |
 | Drag, swipe, springs, sheets | `gestures`, `apple-design` |
 | Find weak animations in a codebase | `improve-animations` |
