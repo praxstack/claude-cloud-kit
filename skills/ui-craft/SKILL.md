@@ -28,7 +28,6 @@ They disagree with each other, for example on how long a modal should take to op
 | Screens for an AI product: chat, agent runs, approvals | `affectui` (some items are paid; use the free ones) |
 | Motion only | `emil-design-eng` |
 | A video | `hyperframes`, with `hyperframes-cli` |
-| A slide deck in the browser | `frontend-slides` |
 | A diagram | `diagram-design` |
 
 If the user names one of these other leads, use it instead: `frontend-design`, `taste`, `no-slop-ui`, `no-slop-design`, `design-anti-slop`, `thinkui-anti-slop`.

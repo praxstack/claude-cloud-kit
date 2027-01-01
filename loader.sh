@@ -40,7 +40,6 @@
 #     https://github.com/vercel-labs/agent-browser
 #     https://github.com/vercel-labs/agent-skills
 #     https://github.com/wondelai/skills
-#     https://github.com/zarazhangrui/frontend-slides
 #   Other sources, listed for reference and not installed:
 #     https://github.com/praxstack/skills-and-personas (keeps the skill packs up to date)
 #     https://github.com/praxstack/ledger-atlas (scripts/cloud-skill-setup.sh, installs many of these)

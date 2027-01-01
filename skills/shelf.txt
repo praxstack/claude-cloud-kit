@@ -63,9 +63,8 @@ CloudAI-X/threejs-skills 9dd1234d3a3bbc23be6d0d46bce63c2962b940c6 skills/threejs
 CloudAI-X/threejs-skills 9dd1234d3a3bbc23be6d0d46bce63c2962b940c6 skills/threejs-webxr
 heygen-com/hyperframes b458ab34d1acc6dd497383ac9dd2ccfca9172247 skills/hyperframes
 heygen-com/hyperframes b458ab34d1acc6dd497383ac9dd2ccfca9172247 skills/hyperframes-cli
-# UI: diagrams and slides
+# UI: diagrams
 cathrynlavery/diagram-design d11bed3ec1e1da14d7c35999b493090a4f28f69a skills/diagram-design
-zarazhangrui/frontend-slides 9906a34d640d2111f724544cbc50f7f130569ae1 plugins/frontend-slides/skills/frontend-slides
 # UI: review
 jakubkrehel/skills 0c1a63218beb7600046ab5e8b5bd6b6518468a36 skills/better-interface
 jakubkrehel/skills 0c1a63218beb7600046ab5e8b5bd6b6518468a36 skills/better-accessibility
