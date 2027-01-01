@@ -23,6 +23,7 @@ emilkowalski/skills 3ee2f065beba5b627beba0217d79d17b9c2a8423 skills/pick-ui-libr
 emilkowalski/skills 3ee2f065beba5b627beba0217d79d17b9c2a8423 skills/ui-research
 emilkowalski/skills 3ee2f065beba5b627beba0217d79d17b9c2a8423 skills/apple-design
 emilkowalski/skills 3ee2f065beba5b627beba0217d79d17b9c2a8423 skills/mobile-native
+appllama/appllama-skills 161a413023932b710d5902f911bf89f20d54e5bb skills/appllama-app-design-skill mobile-app-design
 emilkowalski/skills 3ee2f065beba5b627beba0217d79d17b9c2a8423 skills/fix-layout-shift
 emilkowalski/skills 3ee2f065beba5b627beba0217d79d17b9c2a8423 skills/break-ui
 emilkowalski/skills 3ee2f065beba5b627beba0217d79d17b9c2a8423 skills/prototype ui-variants
@@ -195,6 +196,7 @@ praxstack/aihero-mattpocock-skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skil
 praxstack/aihero-mattpocock-skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/grilling
 praxstack/aihero-mattpocock-skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/handoff
 praxstack/aihero-mattpocock-skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/teach
+janestreet/agent_skills 45a7e47ad18b692e0df94df5619bc38b482f3d51 socratic-tutor
 praxstack/aihero-mattpocock-skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/to-questionnaire
 praxstack/aihero-mattpocock-skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/wait-what
 praxstack/aihero-mattpocock-skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/writing-for-agents

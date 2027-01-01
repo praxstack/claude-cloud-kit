@@ -26,6 +26,7 @@ They disagree with each other, for example on how long a modal should take to op
 | An existing screen that looks AI-made | `unslop-ui` |
 | A dashboard or other screen full of numbers | `dashboard-design` |
 | Screens for an AI product: chat, agent runs, approvals | `affectui` (some items are paid; use the free ones) |
+| Screens for a phone app in Expo or React Native | `mobile-app-design` (its Appllama library is paid; work without it) |
 | Motion only | `emil-design-eng` |
 | A video | `hyperframes`, with `hyperframes-cli` |
 | A diagram | `diagram-design` |
@@ -49,6 +50,7 @@ At most three at a time.
 | A flow that confuses people, or navigation and forms that are hard to use | `ux-heuristics` |
 | React or Next.js speed, or components with too many props | `react-best-practices`, `composition-patterns` |
 | Choose a component library, or use shadcn/ui | `pick-ui-library`, `shadcn` |
+| Showy animated React parts to copy in | Read `/llms.txt` on reactbits.dev, magicui.design, beui.dev or ui.aceternity.com, or on evilcharts.com for charts, and install with the shadcn CLI. Use one or two to a page, and skip the paid ones |
 | Several things moving together | `choreograph` |
 | Drag, swipe, springs, sheets | `gestures`, `apple-design` |
 | Find weak animations in a codebase | `improve-animations` |

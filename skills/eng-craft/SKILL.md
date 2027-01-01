@@ -20,7 +20,7 @@ grep -m1 '^description' ~/.claude/cloud-kit/shelf/*/SKILL.md ~/.claude/cloud-kit
 | Work out what the user wants | `brainstorming` | `grilling`: they want their plan questioned |
 | Understand code | `how` | `why`: the question is how it came to be this way |
 | Research from primary sources | `research` | |
-| Explain it to the user | `pstack-teach` | `teach`: they want lessons over time. `ketchup`: they want to know what changed in this chat |
+| Explain it to the user | `pstack-teach` | `teach`: they want lessons over time. `socratic-tutor`: they want to be quizzed until they master it. `ketchup`: they want to know what changed in this chat |
 | Name and model the domain | `domain-modeling` | |
 | Design types and modules | `architect` | `codebase-design`: where a module boundary goes. `improve-codebase-architecture`: existing code |
 | Design an API that others will depend on | `api-and-interface-design` | `deprecation-and-migration`: remove or replace one, or change a live database |

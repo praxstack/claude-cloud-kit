@@ -9,6 +9,7 @@
 #     https://github.com/addyosmani/web-quality-skills
 #     https://github.com/agshinrajabov/no-slop-design
 #     https://github.com/anthropics/skills
+#     https://github.com/appllama/appllama-skills
 #     https://github.com/cathrynlavery/diagram-design
 #     https://github.com/CloudAI-X/threejs-skills
 #     https://github.com/Dionisselami/thinkui-anti-slop
@@ -21,6 +22,7 @@
 #     https://github.com/ibelick/skills
 #     https://github.com/Jakubantalik/transitions.dev
 #     https://github.com/jakubkrehel/skills
+#     https://github.com/janestreet/agent_skills
 #     https://github.com/juliobsz/skills
 #     https://github.com/kaankiziltug/logo-design-skill
 #     https://github.com/Leonxlnx/taste-skill-classics
@@ -56,11 +58,9 @@
 #     https://github.com/uizze/uizze
 #     https://github.com/upstash/context7
 #     https://github.com/microsoft/playwright-cli
-
 (
 KIT_REPO="${KIT_REPO:-https://github.com/praxstack/claude-cloud-kit}"
 KIT_REF="${KIT_REF:-main}"
-
 export GIT_TERMINAL_PROMPT=0
 claude="${HOME:-/root}/.claude"
 kit="$claude/cloud-kit"
