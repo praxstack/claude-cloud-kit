@@ -10,6 +10,7 @@
 #     https://github.com/agshinrajabov/no-slop-design
 #     https://github.com/anthropics/skills
 #     https://github.com/appllama/appllama-skills
+#     https://github.com/caylent/tufte-data-viz
 #     https://github.com/cathrynlavery/diagram-design
 #     https://github.com/CloudAI-X/threejs-skills
 #     https://github.com/Dionisselami/thinkui-anti-slop
@@ -32,26 +33,25 @@
 #     https://github.com/Nutlope/hallmark
 #     https://github.com/pbakaus/impeccable
 #     https://github.com/prathameshagrawal/design-anti-slop
-#     https://github.com/praxstack/aihero-mattpocock-skills
-#     https://github.com/praxstack/cursor-plugins
-#     https://github.com/praxstack/garrytan-gstack
-#     https://github.com/praxstack/obra-superpowers
-#     https://github.com/praxstack/tstack-generic
+#     https://github.com/praxstack/aihero-mattpocock-skills (from https://github.com/mattpocock/skills )
+#     https://github.com/praxstack/cursor-plugins (from https://github.com/cursor/plugins )
+#     https://github.com/praxstack/garrytan-gstack (from https://github.com/garrytan/gstack )
+#     https://github.com/praxstack/obra-superpowers (from https://github.com/obra/superpowers )
+#     https://github.com/praxstack/tstack-generic (from https://github.com/t3dotgg/tstack )
 #     https://github.com/shadcn-ui/ui
+#     https://github.com/shadcn/improve
 #     https://github.com/trailofbits/skills
+#     https://github.com/tw93/kami
 #     https://github.com/vercel-labs/agent-browser
 #     https://github.com/vercel-labs/agent-skills
 #     https://github.com/wondelai/skills
 #   Other sources, listed for reference and not installed:
 #     https://github.com/praxstack/skills-and-personas (keeps the skill packs up to date)
 #     https://github.com/praxstack/ledger-atlas (scripts/cloud-skill-setup.sh, installs many of these)
-#     https://github.com/garrytan/gstack (the original of praxstack/garrytan-gstack)
-#     https://github.com/mattpocock/skills (the original of praxstack/aihero-mattpocock-skills)
-#     https://github.com/obra/superpowers (the original of praxstack/obra-superpowers)
-#     https://github.com/cursor/plugins (the original of praxstack/cursor-plugins)
-#     https://github.com/t3dotgg/tstack (the original of praxstack/tstack-generic)
 #     https://github.com/vercel-labs/skills
 #     https://github.com/VoltAgent/awesome-design-md (style guides of 134 known brands, read on demand)
+#     https://github.com/ostaver/Sharp-design (ready-made page styles, read on demand)
+#     https://github.com/ZenithFr/web-element-repositories (a list of free design sites, read on demand)
 #     https://github.com/Fission-AI/OpenSpec
 #     https://github.com/github/spec-kit
 #     https://github.com/Graphify-Labs/graphify

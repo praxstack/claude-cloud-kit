@@ -29,7 +29,9 @@ They disagree with each other, for example on how long a modal should take to op
 | Screens for a phone app in Expo or React Native | `mobile-app-design` (its Appllama library is paid; work without it) |
 | Motion only | `emil-design-eng` |
 | A video | `hyperframes`, with `hyperframes-cli` |
+| A document to print or send as a PDF: report, one-pager, letter, resume, slides | `kami`. Skip its update check, because the kit keeps it at a tested version. Its PDF step needs WeasyPrint |
 | A diagram | `diagram-design` |
+| A chart or a table of numbers | `tufte-data-viz` |
 | A logo, favicon or app icon | `logo-design` |
 | A spec drawing of a component, with its measurements | `dimensional-drawing` |
 

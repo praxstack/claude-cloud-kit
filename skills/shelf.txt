@@ -67,7 +67,9 @@ CloudAI-X/threejs-skills 9dd1234d3a3bbc23be6d0d46bce63c2962b940c6 skills/threejs
 CloudAI-X/threejs-skills 9dd1234d3a3bbc23be6d0d46bce63c2962b940c6 skills/threejs-webxr
 heygen-com/hyperframes b458ab34d1acc6dd497383ac9dd2ccfca9172247 skills/hyperframes
 heygen-com/hyperframes b458ab34d1acc6dd497383ac9dd2ccfca9172247 skills/hyperframes-cli
-# UI: diagrams, spec drawings and logos
+# UI: charts, documents, diagrams, spec drawings and logos
+caylent/tufte-data-viz 080e2fabec52346b8d7aaa47723a55daa0738447 .
+tw93/kami 6cafcbccc200dc0bed295219915a3c8034150501 skills/kami
 cathrynlavery/diagram-design d11bed3ec1e1da14d7c35999b493090a4f28f69a skills/diagram-design
 enesozturk/dimensional-drawing 5c457437c8c83524308aad3b7443e81adcc13153 skills/dimensional-drawing
 kaankiziltug/logo-design-skill 9e92d677c1c4b971c13f492d62d81a3de7d27442 skills/logo-design
@@ -98,6 +100,7 @@ addyosmani/agent-skills abeb209c43eb9fff62ab078d48c16d8d11d6257c skills/api-and-
 addyosmani/agent-skills abeb209c43eb9fff62ab078d48c16d8d11d6257c skills/deprecation-and-migration
 addyosmani/agent-skills abeb209c43eb9fff62ab078d48c16d8d11d6257c skills/observability-and-instrumentation
 addyosmani/agent-skills abeb209c43eb9fff62ab078d48c16d8d11d6257c skills/ci-cd-and-automation
+shadcn/improve cac56e1ebd3c279aa9153616cfeac7b174ab90f9 skills/improve
 # Packs: written by packs/packs.py in praxstack/skills-and-personas. Change them there.
 # pstack
 praxstack/cursor-plugins 463449a27d9b2162bb7230d1867470a6133d44a4 pstack/skills/architect
