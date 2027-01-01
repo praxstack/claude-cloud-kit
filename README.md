@@ -37,9 +37,11 @@ The environment's network access must allow `github.com` and `raw.githubusercont
 | [`skills/kit-doctor`](skills/kit-doctor/SKILL.md) | Check, repair or update this setup |
 | [`skills/ui-craft`](skills/ui-craft/SKILL.md) | Pick the right design, motion or review skill for interface work |
 | [`skills/eng-craft`](skills/eng-craft/SKILL.md) | Pick the right engineering skill from pstack, tstack, Matt Pocock and Superpowers |
+| [`skills/teach-me`](skills/teach-me/SKILL.md) | Teach a topic, by quizzing, by lessons or both |
+| [`skills/brainmaxxing`](skills/brainmaxxing/SKILL.md) | Keep lasting notes across sessions, somewhere that survives the session |
 | [`skills/sources.txt`](skills/sources.txt) | Skills from other public repositories, each pinned to an exact commit |
 | [`skills/shelf.txt`](skills/shelf.txt) | More of the same, installed but not listed. A listed skill points to them, so they take no room in the skill list. |
-| [`tools/`](tools) | Ubuntu and npm packages that cloud sessions don't already have |
+| [`tools/`](tools) | Ubuntu, npm and Python packages that cloud sessions don't already have. The Python ones make PDFs and stay in the kit's own folder. |
 | [`tools/gstack.txt`](tools/gstack.txt) | The gstack version to install, if any. It takes about 750 MB. To leave it out of one environment, end the setup line with `KIT_GSTACK=0 bash` in place of `bash`. |
 
 ## How it behaves

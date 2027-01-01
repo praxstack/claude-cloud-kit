@@ -20,8 +20,9 @@ grep -m1 '^description' ~/.claude/cloud-kit/shelf/*/SKILL.md ~/.claude/cloud-kit
 | Work out what the user wants | `brainstorming` | `grilling`: they want their plan questioned |
 | Understand code | `how` | `why`: the question is how it came to be this way |
 | Research from primary sources | `research` | |
-| Explain it to the user | `pstack-teach` | `teach`: they want lessons over time. `ketchup`: they want to know what changed in this chat |
+| Explain it to the user | `pstack-teach` | The listed teach-me skill: they want lessons, or to be quizzed until they master it. `ketchup`: they want to know what changed in this chat |
 | Name and model the domain | `domain-modeling` | |
+| Look over a whole codebase and plan the best improvements | `improve`, which writes plans and changes no code | |
 | Design types and modules | `architect` | `codebase-design`: where a module boundary goes. `improve-codebase-architecture`: existing code |
 | Design an API that others will depend on | `api-and-interface-design` | `deprecation-and-migration`: remove or replace one, or change a live database |
 | Try an idea cheaply | `prototype` | `arena`: compare several full attempts |
@@ -31,6 +32,7 @@ grep -m1 '^description' ~/.claude/cloud-kit/shelf/*/SKILL.md ~/.claude/cloud-kit
 | Run work in parallel | `dispatching-parallel-agents` | `swarm`: many workers. `using-git-worktrees`: separate checkouts |
 | Find a bug | `systematic-debugging` | `diagnosing-bugs`: hard to reproduce, or slow. |
 | Write tests first | `test-driven-development` | `tdd`: deciding which seam to test. `property-based-testing`: a rule should hold for every input, such as a parser or encoder |
+| Test how well an AI feature or prompt works | `error-analysis` | `eval-audit`: tests exist, but can they be trusted? `write-judge-prompt`, then `validate-evaluator`: a model does the grading. `evaluate-rag`: answers come from retrieved documents. `generate-synthetic-data`: too few real examples. `build-review-interface`: people do the labelling |
 | Report a performance number | `benchmark-checklist` | |
 | Check a race or an invariant | `create-formal-verification-skill` | `statechart`: draw a TLA+ or Lean model that exists |
 | See what a change could break | `blast-radius` | |
