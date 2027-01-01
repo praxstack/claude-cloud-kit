@@ -1,6 +1,6 @@
 ---
 name: eng-craft
-description: Find and use any skill from pstack, tstack, gstack, Matt Pocock or Superpowers. Use when the user names one, and for a hard bug, an unclear or large change, architecture, a plan, tests, subagents, or taking a pull request to ready.
+description: Find and use any skill from pstack, tstack, gstack, Matt Pocock or Superpowers. Use when the user names one, and for a hard bug, a large change, architecture, APIs, security, CI, a plan, tests, subagents, or taking a pull request to ready.
 ---
 
 # Engineering craft
@@ -23,19 +23,23 @@ grep -m1 '^description' ~/.claude/cloud-kit/shelf/*/SKILL.md ~/.claude/cloud-kit
 | Explain it to the user | `pstack-teach` | `teach`: they want lessons over time. `ketchup`: they want to know what changed in this chat |
 | Name and model the domain | `domain-modeling` | |
 | Design types and modules | `architect` | `codebase-design`: where a module boundary goes. `improve-codebase-architecture`: existing code |
+| Design an API that others will depend on | `api-and-interface-design` | `deprecation-and-migration`: remove or replace one, or change a live database |
 | Try an idea cheaply | `prototype` | `arena`: compare several full attempts |
 | Write a spec, then tickets | `to-spec`, then `to-tickets` | `wayfinder`: too big for one session |
 | Plan a long change | `writing-plans` | `figure-it-out`: large, and the user will step away |
 | Carry out a plan | `executing-plans` | `subagent-driven-development`: tasks are independent and subagents are allowed |
 | Run work in parallel | `dispatching-parallel-agents` | `swarm`: many workers. `using-git-worktrees`: separate checkouts |
 | Find a bug | `systematic-debugging` | `diagnosing-bugs`: hard to reproduce, or slow. |
-| Write tests first | `test-driven-development` | `tdd`: deciding which seam to test |
+| Write tests first | `test-driven-development` | `tdd`: deciding which seam to test. `property-based-testing`: a rule should hold for every input, such as a parser or encoder |
 | Report a performance number | `benchmark-checklist` | |
 | Check a race or an invariant | `create-formal-verification-skill` | `statechart`: draw a TLA+ or Lean model that exists |
 | See what a change could break | `blast-radius` | |
 | Challenge a finished change | `interrogate` | `requesting-code-review`: one reviewer is enough. `code-review`: check it against a spec too |
+| Write code that takes untrusted input, signs people in or stores personal data | `security-and-hardening` | `differential-review`: look for security holes in a diff. `supply-chain-risk-auditor`: check the dependencies |
 | Answer a review | `receiving-code-review` | |
 | Prove it works | the listed prove-it skill | `verification-before-completion`. `create-verification-skill`: the check will be repeated |
+| Add logs, metrics, traces or alerts | `observability-and-instrumentation` | |
+| Set up or fix CI | `ci-cd-and-automation` | |
 | Open or watch a pull request | `file-pr`, `babysit-pr` | `modernize`: it is out of date. `takeover`: someone else started it |
 | Comment on a pull request | `leaving-pr-comments` | |
 | Finish a branch | `finishing-a-development-branch` | `catch-up`: an old thread, to finish or drop |
