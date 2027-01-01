@@ -109,6 +109,13 @@ hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/validate-e
 hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/evaluate-rag
 hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/generate-synthetic-data
 hamelsmu/evals-skills 22418da2bfb159f28a1b0dcf64e969e14ae56c99 skills/build-review-interface
+# Memory: reached through the listed brainmaxxing skill
+poteto/brainmaxxing ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc .agents/skills/brain
+poteto/brainmaxxing ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc .agents/skills/reflect brain-reflect
+poteto/brainmaxxing ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc .agents/skills/ruminate brain-ruminate
+poteto/brainmaxxing ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc .agents/skills/meditate brain-meditate
+poteto/brainmaxxing ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc .agents/skills/plan brain-plan
+poteto/brainmaxxing ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc .agents/skills/review brain-review
 # Packs: written by packs/packs.py in praxstack/skills-and-personas. Change them there.
 # pstack
 praxstack/cursor-plugins 463449a27d9b2162bb7230d1867470a6133d44a4 pstack/skills/architect

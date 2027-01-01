@@ -32,6 +32,7 @@
 #     https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 #     https://github.com/Nutlope/hallmark
 #     https://github.com/pbakaus/impeccable
+#     https://github.com/poteto/brainmaxxing
 #     https://github.com/prathameshagrawal/design-anti-slop
 #     https://github.com/praxstack/aihero-mattpocock-skills (from https://github.com/mattpocock/skills )
 #     https://github.com/praxstack/cursor-plugins (from https://github.com/cursor/plugins )
@@ -52,8 +53,7 @@
 #     https://github.com/VoltAgent/awesome-design-md (style guides of 134 known brands, read on demand)
 #     https://github.com/ostaver/Sharp-design (ready-made page styles, read on demand)
 #     https://github.com/ZenithFr/web-element-repositories (a list of free design sites, read on demand)
-#     https://github.com/Fission-AI/OpenSpec
-#     https://github.com/github/spec-kit
+#     https://github.com/Fission-AI/OpenSpec and https://github.com/github/spec-kit
 #     https://github.com/Graphify-Labs/graphify
 #     https://github.com/uizze/uizze
 #     https://github.com/upstash/context7
