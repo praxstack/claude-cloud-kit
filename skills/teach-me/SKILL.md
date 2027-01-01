@@ -28,4 +28,7 @@ They can switch at any time: "just quiz me", "just lessons", "just tell me".
 
 ## Saving progress
 
-A cloud session's own disk doesn't last. Save the skill map, weak spots and next step in the project's memory if you have memory tools, and lessons in the project's shared files or its repository. With neither, print the tutor's "save state" block for the user to keep.
+A cloud session's own disk doesn't last.
+
+- **Progress** (skill map, weak spots, next step): the project's memory if you have memory tools. Otherwise a file beside the lessons. In a public repository, or with nowhere to save, print the tutor's "save state" block for the user to keep.
+- **Lessons:** the project's shared files or its repository.

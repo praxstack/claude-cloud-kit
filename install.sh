@@ -53,12 +53,25 @@ install_npm_tools() {
 # The packages get a folder of their own, so no other project's Python changes.
 install_python_tools() {
   local dir="$kit/python"
-  cmp -s "$src/tools/python.txt" "$dir/installed.txt" && "$dir/bin/python" -c 'import weasyprint' && return
+  cmp -s "$src/tools/python.txt" "$dir/installed.txt" && "$dir/bin/python" -c 'import weasyprint, pptx' && return
+  # A finished older copy waits to one side, and comes back if this fails.
+  if [ -e "$dir/installed.txt" ]; then rm -rf "$dir.old" && mv "$dir" "$dir.old"; fi
   rm -rf "$dir"
+  if build_python "$dir"; then
+    rm -rf "$dir.old"
+    return
+  fi
+  rm -rf "$dir"
+  [ ! -e "$dir.old" ] || mv "$dir.old" "$dir"
+  return 1
+}
+
+build_python() { # build_python folder
+  local dir="$1"
   python3 -m venv "$dir" &&
     timeout -k 5 90 "$dir/bin/python" -m pip install -q --disable-pip-version-check --no-deps --only-binary :all: \
       -r "$src/tools/python.txt" &&
-    "$dir/bin/python" -c 'import weasyprint' &&
+    "$dir/bin/python" -c 'import weasyprint, pptx' &&
     cp "$src/tools/python.txt" "$dir/installed.txt"
 }
 

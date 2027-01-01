@@ -42,6 +42,8 @@ Then add the text of `$tmp/CLAUDE.md` to the repository's `CLAUDE.md`, or to `AG
 ## Changes to the six skills
 
 - Where one runs `.agents/skills/meditate/` or `.agents/skills/ruminate/`, use `brain-meditate` or `brain-ruminate` on the shelf.
+- Where `brain-meditate` takes a snapshot of `.agents/skills/`, use the folders this project's skills are really in. For the kit's own, that is `~/.claude/skills/` and `~/.claude/cloud-kit/shelf/`.
+- When project memory is the brain, don't run the `brain/` snapshot, which would be empty. Read the memory files yourself and use their text in its place.
 - Without a vault, read the `principle-*` folders on the shelf where a skill asks for `brain/principles.md`.
 - `brain-ruminate` can only read sessions stored on this machine. In the cloud that is often just the current one, so say what it covered.
 - Start subagents only when the user allows it, and use the model you are running on. `brain-ruminate` asks for up to ten.
